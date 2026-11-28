@@ -5,7 +5,6 @@ import PageHero from "../components/PageHero.astro";
 import CtaCard from "../components/CtaCard.astro";
 import { site } from "../site";
 
-import founder from "../assets/people/founder.jpg";
 
 // The "before": the tedious way to find something to watch, as a red flowchart. Below it, the "after": what cini does.
 // Icons: Lucide (https://lucide.dev, ISC licence) except scroll, tired and thumbs-down, which are the owner's own images in public/flow/.
@@ -134,27 +133,16 @@ const outcomes = [
   <section class="founder">
     <div class="wrap">
       <div class="founder__card" data-reveal>
-        <div class="founder__photo" data-tilt>
-          <Image
-            src={founder}
-            alt="Abimbola Akala, founder of cini"
-            widths={[480, 720, 960, 1280, 1600]}
-            sizes="(max-width: 760px) calc(100vw - 80px), 480px"
-            quality={88}
-            class="founder__img"
-          />
-        </div>
         <div class="founder__note">
           <p class="founder__quote">
-            I love movies. I don't love choosing one. After one too many nights lost to scrolling, I started building the app I wanted: one
-            that gets what I'm in the mood for and just tells me what to watch.
+            I love movies. I don't love finding which one to watch.
           </p>
           <p>
             I'm a product manager by trade, and cini is built with the same care I'd put into anything I ship, plus a lot of late
             nights and a lot of movie nights "for research." I hope it gives you your evenings back.
           </p>
           <p class="founder__sign">
-            <strong>Abimbola Akala</strong>
+            <span class="founder__name" role="img" aria-label="Abimbola Akala"></span>
             <span>founder</span>
           </p>
         </div>
@@ -656,7 +644,7 @@ const outcomes = [
 
   .founder__card {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(32px, 5vw, 72px);
     align-items: center;
     padding: clamp(28px, 4vw, 56px);
@@ -665,19 +653,6 @@ const outcomes = [
       radial-gradient(70% 80% at 0% 0%, rgba(156, 136, 255, 0.2), transparent 70%),
       var(--surface);
     box-shadow: var(--card-shadow);
-  }
-
-  .founder__photo {
-    border-radius: 36px;
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
-  }
-
-  .founder__img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 
   .founder__note {
@@ -700,10 +675,14 @@ const outcomes = [
     margin-top: 8px;
   }
 
-  .founder__sign strong {
-    font-family: var(--font-display);
-    font-size: 20px;
-    color: var(--text);
+  /* The owner's handwritten signature (transparent PNG), tinted with the text colour. */
+  .founder__name {
+    display: block;
+    width: min(130px, 70%);
+    aspect-ratio: 1967 / 1044;
+    background: var(--text);
+    -webkit-mask: url("/about/signature.png") left center / contain no-repeat;
+    mask: url("/about/signature.png") left center / contain no-repeat;
   }
 
   .touch {
