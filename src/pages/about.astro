@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaCard from "../components/CtaCard.astro";
 import { site } from "../site";
+import buddy from "../assets/buddies/binger.png";
 
 
 // The "before": the tedious way to find something to watch, as a red flowchart. Below it, the "after": what cini does.
@@ -133,6 +134,7 @@ const outcomes = [
   <section class="founder">
     <div class="wrap">
       <div class="founder__card" data-reveal>
+        <Image src={buddy} alt="" width={440} quality={90} class="founder__buddy" />
         <div class="founder__note">
           <p class="founder__quote">
             I love movies. I don't love finding which one to watch.
@@ -644,7 +646,7 @@ const outcomes = [
 
   .founder__card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     gap: clamp(32px, 5vw, 72px);
     align-items: center;
     padding: clamp(28px, 4vw, 56px);
@@ -653,6 +655,11 @@ const outcomes = [
       radial-gradient(70% 80% at 0% 0%, rgba(156, 136, 255, 0.2), transparent 70%),
       var(--surface);
     box-shadow: var(--card-shadow);
+  }
+
+  .founder__buddy {
+    width: clamp(160px, 18vw, 230px);
+    height: auto;
   }
 
   .founder__note {
@@ -728,6 +735,10 @@ const outcomes = [
     .founder__card,
     .touch__grid {
       grid-template-columns: 1fr;
+    }
+    .founder__buddy {
+      order: -1;
+      width: 130px;
     }
   }
 </style>
