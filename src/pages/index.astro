@@ -3,23 +3,22 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Phone from "../components/Phone.astro";
 import WaitlistForm from "../components/WaitlistForm.astro";
-import MoodScreen from "../components/MoodScreen.astro";
 import CtaCard from "../components/CtaCard.astro";
 import PosterCarousel from "../components/PosterCarousel.astro";
 import { moods, moodPairs as pairs } from "../moods";
 import { site } from "../site";
 
+import sMood from "../assets/screens/mood.png";
 import sTitle from "../assets/screens/title.png";
 import sWatch from "../assets/screens/watch.png";
 import sDiscover from "../assets/screens/discover.png";
 
-// Chapter 01 uses the coded <MoodScreen /> (no screenshot), so it has no `screen`.
 const chapters = [
   {
     title: "pick a vibe",
     body: "Up to two moods, movie or show, then let's roll. No typing, no endless rows.",
-    screen: null,
-    alt: "",
+    screen: sMood,
+    alt: "Cini asking what's the vibe, with a circle of moods to pick from",
   },
   {
     title: "meet your match",
@@ -41,7 +40,7 @@ const chapters = [
   },
 ];
 
-const tourScreens = chapters.filter((c) => c.screen).map((c) => ({ src: c.screen!, alt: c.alt }));
+const tourScreens = chapters.map((c) => ({ src: c.screen, alt: c.alt }));
 
 // Tells search engines Cini is a free iPhone app. Only facts that are true of the shipped app.
 const appSchema = {
@@ -102,13 +101,7 @@ const appSchema = {
               <h2 class="h2">{c.title}</h2>
               <p class="lede">{c.body}</p>
               <div class="chapter__phone">
-                {c.screen ? (
-                  <Phone screens={[{ src: c.screen, alt: c.alt }]} width={240} />
-                ) : (
-                  <Phone width={240}>
-                    <MoodScreen />
-                  </Phone>
-                )}
+                <Phone screens={[{ src: c.screen, alt: c.alt }]} width={240} />
               </div>
             </article>
           ))
@@ -117,9 +110,7 @@ const appSchema = {
       <div class="tour__sticky">
         <div class="tour__stage">
           <div class="tour__phone">
-            <Phone screens={tourScreens} width={272}>
-              <MoodScreen />
-            </Phone>
+            <Phone screens={tourScreens} width={272} />
           </div>
           <ol class="tour__dots" aria-hidden="true">
             {chapters.map((_, i) => <li class:list={{ "is-active": i === 0 }} />)}
