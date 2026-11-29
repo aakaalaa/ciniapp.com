@@ -31,8 +31,7 @@ const icons = await Promise.all(
   ["tea", "heart", "jester", "bomb", "skull", "complex"].map((n) => dataUri(`src/assets/3d/${n}.png`)),
 );
 
-const reel = await dataUri("scripts/og-art/reel.png");
-const remote = await dataUri("scripts/og-art/remote.png");
+const reelRemote = await dataUri("scripts/og-art/reel-remote.png");
 
 const h = (type, style, children) => ({ type, props: { style: { display: "flex", ...style }, children } });
 const img = (src, size, style = {}) => ({ type: "img", props: { src, width: size, height: size, style } });
@@ -77,10 +76,7 @@ function card({ lines, sub, art }) {
         h("div", { fontSize: 24, fontWeight: 700, color: C.text3 }, "ciniapp.com"),
       ]),
       plain
-        ? h("div", { position: "absolute", left: 770, top: 0, width: 400, height: 630 }, [
-            { type: "img", props: { src: reel, width: 326, height: 374, style: { position: "absolute", left: 0, top: 130 } } },
-            { type: "img", props: { src: remote, width: 128, height: 352, style: { position: "absolute", left: 255, top: 112, transform: "rotate(9deg)" } } },
-          ])
+        ? { type: "img", props: { src: reelRemote, width: 380, height: 312, style: { position: "absolute", left: 790, top: 159 } } }
         : h(
         "div",
         { position: "absolute", left: 750, top: 0, width: 420, height: 630 },
