@@ -14,6 +14,8 @@ const cards = [
   { name: "how-it-works", lines: ["Smarter than a", "genre filter."], sub: "How Cini matches every pick to your mood." },
   { name: "about", lines: ["Less scrolling.", "More watching."], sub: "A small, independent app with one job." },
   { name: "support", lines: ["How can we", "help?"], sub: "Quick answers, and a real person to talk to." },
+  // The closed-beta invite: same words as the default card, a reel with a remote resting on it, plain black.
+  { name: "beta", lines: ["What to watch.", "Found."], sub: "Pick your mood. Get one great movie or show.", art: "reelRemote" },
 ];
 
 const C = { bg: "#0c0c0e", text: "#f0f0f0", text2: "#a0a0a0", text3: "#6c6c72", primary: "#9c88ff" };
@@ -29,6 +31,9 @@ const icons = await Promise.all(
   ["tea", "heart", "jester", "bomb", "skull", "complex"].map((n) => dataUri(`src/assets/3d/${n}.png`)),
 );
 
+const reel = await dataUri("scripts/og-art/reel.png");
+const remote = await dataUri("scripts/og-art/remote.png");
+
 const h = (type, style, children) => ({ type, props: { style: { display: "flex", ...style }, children } });
 const img = (src, size, style = {}) => ({ type: "img", props: { src, width: size, height: size, style } });
 
@@ -42,15 +47,17 @@ const spots = [
   { x: 240, y: 430, s: 130, r: 10 },
 ];
 
-function card({ lines, sub }) {
+function card({ lines, sub, art }) {
+  const plain = art === "reelRemote";
   return h(
     "div",
     {
       width: 1200,
       height: 630,
       backgroundColor: C.bg,
-      backgroundImage:
-        "radial-gradient(circle at 85% 20%, rgba(156,136,255,0.32), rgba(156,136,255,0) 55%), radial-gradient(circle at 10% 110%, rgba(247,121,142,0.14), rgba(247,121,142,0) 45%)",
+      backgroundImage: plain
+        ? "none"
+        : "radial-gradient(circle at 85% 20%, rgba(156,136,255,0.32), rgba(156,136,255,0) 55%), radial-gradient(circle at 10% 110%, rgba(247,121,142,0.14), rgba(247,121,142,0) 45%)",
       fontFamily: "Comfortaa",
       color: C.text,
       padding: "64px 72px",
@@ -69,7 +76,12 @@ function card({ lines, sub }) {
         ]),
         h("div", { fontSize: 24, fontWeight: 700, color: C.text3 }, "ciniapp.com"),
       ]),
-      h(
+      plain
+        ? h("div", { position: "absolute", left: 770, top: 0, width: 400, height: 630 }, [
+            { type: "img", props: { src: reel, width: 326, height: 374, style: { position: "absolute", left: 0, top: 130 } } },
+            { type: "img", props: { src: remote, width: 128, height: 352, style: { position: "absolute", left: 255, top: 112, transform: "rotate(9deg)" } } },
+          ])
+        : h(
         "div",
         { position: "absolute", left: 750, top: 0, width: 420, height: 630 },
         spots.map((p, i) =>
@@ -82,6 +94,7 @@ function card({ lines, sub }) {
 
 await mkdir(new URL("public/og/", root), { recursive: true });
 for (const c of cards) {
+  if (process.env.ONLY && c.name !== process.env.ONLY) continue;
   const svg = await satori(card(c), { width: 1200, height: 630, fonts });
   const png = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();
   await writeFile(new URL(`public/og/${c.name}.png`, root), png);
