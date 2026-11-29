@@ -176,12 +176,13 @@ if (motionOK) {
       chapters.forEach((c, j) => c.classList.toggle("is-active", i === j));
       imgs.forEach((im, j) => im.classList.toggle("is-active", i === j));
       dots.forEach((d, j) => d.classList.toggle("is-active", i === j));
-      gsap.to(phone, {
-        rotateY: i % 2 ? 10 : -10,
-        rotateZ: i % 2 ? 2 : -2,
-        duration: 1.2,
-        ease: "expo.out",
-      });
+      // Swing to the side on each swap, then settle flat: a tilted phone is resampled by the
+      // browser and its text goes soft, so it only tilts while it moves.
+      gsap.killTweensOf(phone, "rotateY,rotateZ");
+      gsap
+        .timeline()
+        .to(phone, { rotateY: i % 2 ? 10 : -10, rotateZ: i % 2 ? 2 : -2, duration: 0.5, ease: "power2.out" })
+        .to(phone, { rotateY: 0, rotateZ: 0, duration: 1.1, ease: "power3.inOut" });
       // A quick squash so each swap feels physical.
       gsap.fromTo(phone, { scale: 0.96 }, { scale: 1, duration: 0.9, ease: "elastic.out(1, 0.6)" });
     };
