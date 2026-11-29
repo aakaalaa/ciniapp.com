@@ -10,11 +10,11 @@ const file = (p) => readFile(new URL(p, root));
 
 // Pages without their own card use default.png (see Base.astro).
 const cards = [
-  { name: "default", lines: ["what to watch.", "found."], sub: "Pick your mood. Get one great movie or show." },
+  { name: "default", lines: ["what to watch.", "found."], sub: "Pick your mood. Get one great movie or show.", art: "reelRemote" },
   { name: "how-it-works", lines: ["Smarter than a", "genre filter."], sub: "How Cini matches every pick to your mood." },
   { name: "about", lines: ["Less scrolling.", "More watching."], sub: "A small, independent app with one job." },
   { name: "support", lines: ["How can we", "help?"], sub: "Quick answers, and a real person to talk to." },
-  // The closed-beta invite: same words as the default card, a reel with a remote resting on it, plain black.
+  // The beta invite shares the default card: a reel with a remote resting on it, plain black.
   { name: "beta", lines: ["what to watch.", "found."], sub: "Pick your mood. Get one great movie or show.", art: "reelRemote" },
 ];
 
