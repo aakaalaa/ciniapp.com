@@ -1,0 +1,372 @@
+---
+// Weekly check-in for closed-beta testers at /beta/week?t=<code>. Not linked anywhere, noindex, kept out of the sitemap (the
+// filter in astro.config.mjs drops everything under /beta). Each tester gets their own link; the code maps to their row in the
+// "Beta" tab of the waitlist Google Sheet, so every answer is filed under the same name and can be tracked week to week.
+// Answers go to the "Weekly" tab through the same Apps Script web app (waitlist-apps-script.gs, kind "weekly"), which also
+// rebuilds the "Trends" tab. The repo is public, so no names or codes live here.
+// The five tracked questions keep the same wording every week on purpose: change them and the trend lines stop meaning anything.
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import logo from "../../assets/logo.png";
+import { site } from "../../site";
+import "../../styles/beta-flow.css";
+
+const scale = [1, 2, 3, 4, 5];
+const hopes = [
+  [1, "much worse"],
+  [2, "worse"],
+  [3, "as hoped"],
+  [4, "better"],
+  [5, "much better"],
+] as const;
+---
+
+<Base title="weekly check-in" description="a quick weekly check-in for cini beta testers." noindex bare>
+  <section class="bx">
+    <form class="bx__card" data-week data-endpoint={site.waitlistEndpoint} novalidate>
+      <div class="bx__top">
+        <button type="button" class="bx__back" data-back aria-label="back" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <div class="bx__bar" aria-hidden="true"><span data-bar></span></div>
+      </div>
+
+      <!-- spam trap: people never see or fill this -->
+      <input class="bx__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="bx__steps" aria-live="polite">
+        <div role="group" class="bx__step is-on" data-step="overall">
+          <Image src={logo} alt="" width={96} height={96} class="bx__logo" loading="eager" />
+          <h2 class="bx__title">hey<span data-hi></span>, how was <span class="accent">cini</span> this week?</h2>
+          <div class="bx__chips bx__chips--five" role="radiogroup">
+            {scale.map((n) => (
+              <label class="bx__chip"><input type="radio" name="overall" value={n} data-auto /><span>{n}</span></label>
+            ))}
+          </div>
+          <div class="wk__ends"><span>rough</span><span>great</span></div>
+        </div>
+
+        <div role="group" class="bx__step" data-step="picks">
+          <h2 class="bx__title">how well did the picks match your taste?</h2>
+          <div class="bx__chips bx__chips--five" role="radiogroup">
+            {scale.map((n) => (
+              <label class="bx__chip"><input type="radio" name="picks" value={n} data-auto /><span>{n}</span></label>
+            ))}
+          </div>
+          <div class="wk__ends"><span>not at all</span><span>spot on</span></div>
+        </div>
+
+        <div role="group" class="bx__step" data-step="pill">
+          <img class="wk__pill" src="/beta/badge.png" alt="an example profile: a name, with a purple badge under it" width="609" height="182" />
+          <h2 class="bx__title">how well does your cini badge describe your taste?</h2>
+          <p class="wk__note">the purple one under your name</p>
+          <div class="bx__chips bx__chips--five" role="radiogroup">
+            {scale.map((n) => (
+              <label class="bx__chip"><input type="radio" name="pill" value={n} data-auto /><span>{n}</span></label>
+            ))}
+          </div>
+          <div class="wk__ends"><span>not me</span><span>so me</span></div>
+        </div>
+
+        <div role="group" class="bx__step" data-step="notifs">
+          <h2 class="bx__title">how useful were the notifications?</h2>
+          <div class="bx__chips bx__chips--five" role="radiogroup">
+            {scale.map((n) => (
+              <label class="bx__chip"><input type="radio" name="notifs" value={n} data-auto /><span>{n}</span></label>
+            ))}
+          </div>
+          <div class="wk__ends"><span>pointless</span><span>just right</span></div>
+          <div class="bx__chips bx__chips--one" role="radiogroup">
+            <label class="bx__chip"><input type="radio" name="notifs" value="none" data-auto /><span>i didn't get any</span></label>
+          </div>
+        </div>
+
+        <div role="group" class="bx__step" data-step="hopes">
+          <h2 class="bx__title">compared to what you hoped, this week was…</h2>
+          <div class="bx__chips bx__chips--price" role="radiogroup">
+            {hopes.map(([n, label]) => (
+              <label class="bx__chip"><input type="radio" name="hopes" value={n} data-auto /><span>{label}</span></label>
+            ))}
+          </div>
+        </div>
+
+        <div role="group" class="bx__step" data-step="best">
+          <h2 class="bx__title">the best pick cini gave me was…</h2>
+          <textarea class="bx__input bx__area" name="best" rows="3" maxlength="600"></textarea>
+          <div class="bx__row">
+            <button type="button" class="bx__skip" data-skip>skip</button>
+            <button type="button" class="bx__go" data-next>next</button>
+          </div>
+        </div>
+
+        <div role="group" class="bx__step" data-step="missed">
+          <h2 class="bx__title">one pick that missed…</h2>
+          <textarea class="bx__input bx__area" name="missed" rows="3" maxlength="600"></textarea>
+          <div class="bx__row">
+            <button type="button" class="bx__skip" data-skip>skip</button>
+            <button type="button" class="bx__go" data-next>next</button>
+          </div>
+        </div>
+
+        <div role="group" class="bx__step" data-step="expected">
+          <h2 class="bx__title">something i expected cini to do that it didn't…</h2>
+          <textarea class="bx__input bx__area" name="expected" rows="3" maxlength="600"></textarea>
+          <div class="bx__row">
+            <button type="button" class="bx__skip" data-skip>skip</button>
+            <button type="button" class="bx__go" data-next>next</button>
+          </div>
+        </div>
+
+        <div role="group" class="bx__step" data-step="other">
+          <h2 class="bx__title">anything else?</h2>
+          <textarea class="bx__input bx__area" name="other" rows="3" maxlength="600"></textarea>
+          <p class="bx__err" data-err></p>
+          <button type="submit" class="bx__go" data-send>send</button>
+        </div>
+
+        <div role="group" class="bx__step" data-step="done">
+          <img class="bx__buddy" data-buddy data-src="/beta/feel-good.webp" alt="" width="512" height="512" />
+          <div class="bx__over">
+            <h2 class="bx__title">thank you<span data-hi></span>!</h2>
+          </div>
+        </div>
+
+        <!-- shown instead of the questions when the link has no code, or a code we don't know -->
+        <div role="group" class="bx__step" data-step="bad">
+          <Image src={logo} alt="" width={96} height={96} class="bx__logo" />
+          <h2 class="bx__title">this link doesn't look right. ask for a new one.</h2>
+        </div>
+      </div>
+    </form>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-week]");
+  if (form) {
+    const all = [...form.querySelectorAll<HTMLElement>(".bx__step")];
+    const bad = all.find((s) => s.dataset.step === "bad")!;
+    const steps = all.filter((s) => s !== bad);
+    const bar = form.querySelector<HTMLElement>("[data-bar]")!;
+    const back = form.querySelector<HTMLButtonElement>("[data-back]")!;
+    const send = form.querySelector<HTMLButtonElement>("[data-send]")!;
+    const endpoint = form.dataset.endpoint || "";
+    const token = new URLSearchParams(location.search).get("t") || "";
+    const questions = steps.length - 1; // not counting the thank-you
+    let at = 0;
+    let busy = false;
+    let first = "";
+
+    const val = (name: string) => {
+      const el = form.elements.namedItem(name) as HTMLInputElement | RadioNodeList | null;
+      return el ? String(el.value || "").trim() : "";
+    };
+
+    const hi = () =>
+      form.querySelectorAll<HTMLElement>("[data-hi]").forEach((el) => {
+        const done = el.closest("[data-step]")?.getAttribute("data-step") === "done";
+        el.textContent = first ? (done ? `, ${first}` : ` ${first}`) : "";
+      });
+
+    const err = (msg = "") => {
+      const e = steps[at].querySelector<HTMLElement>("[data-err]");
+      if (e) e.textContent = msg;
+      if (msg) {
+        steps[at].classList.remove("shake");
+        void steps[at].offsetWidth;
+        steps[at].classList.add("shake");
+      }
+    };
+
+    const needed = ["overall", "picks", "pill", "notifs", "hopes"];
+    const check = (): string => {
+      const id = steps[at].dataset.step || "";
+      return needed.includes(id) && !val(id) ? "pick one." : "";
+    };
+
+    const go = (to: number) => {
+      if (to === at || to < 0 || to >= steps.length) return;
+      const forward = to > at;
+      const from = steps[at];
+      const next = steps[to];
+      from.classList.remove("is-on", "from-left", "from-right");
+      from.classList.add(forward ? "to-left" : "to-right");
+      next.classList.remove("to-left", "to-right");
+      next.classList.add(forward ? "from-right" : "from-left");
+      void next.offsetWidth; // start the entrance from its offset position
+      next.classList.add("is-on");
+      at = to;
+
+      const id = next.dataset.step;
+      if (id === "done") {
+        const buddy = form.querySelector<HTMLImageElement>("[data-buddy]");
+        if (buddy && !buddy.src) buddy.src = buddy.dataset.src!;
+      }
+      hi();
+      bar.style.width = `${Math.min(100, (at / questions) * 100)}%`;
+      form.classList.toggle("is-done", id === "done");
+      back.hidden = at === 0 || id === "done";
+      err();
+      const field = next.querySelector<HTMLElement>("textarea");
+      if (field) setTimeout(() => field.focus({ preventScroll: true }), 260);
+    };
+
+    const advance = () => {
+      const problem = check();
+      if (problem) return err(problem);
+      go(at + 1);
+    };
+
+    form.addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("[data-next]")) advance();
+      if (t.closest("[data-skip]")) {
+        const box = steps[at].querySelector<HTMLTextAreaElement>("textarea");
+        if (box) box.value = "";
+        go(at + 1);
+      }
+    });
+    back.addEventListener("click", () => go(at - 1));
+
+    // Tapping a number moves on by itself.
+    form.querySelectorAll<HTMLInputElement>("[data-auto]").forEach((r) =>
+      r.addEventListener("change", () => setTimeout(advance, 320)),
+    );
+
+    // In the text boxes Enter is a new line; Cmd/Ctrl+Enter moves on.
+    form.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const t = e.target as HTMLElement;
+      if (t.tagName === "TEXTAREA" && !(e.metaKey || e.ctrlKey)) return;
+      if (steps[at].dataset.step === "other" || t.tagName === "BUTTON") return;
+      e.preventDefault();
+      advance();
+    });
+
+    const showBad = () => {
+      steps[at].classList.remove("is-on");
+      bad.classList.add("is-on");
+      back.hidden = true;
+      form.querySelector<HTMLElement>(".bx__bar")!.style.visibility = "hidden";
+    };
+
+    // Look up whose link this is, so the greeting uses their name. A missing or unknown code shows the "ask for a new one" card.
+    if (!token || !endpoint) showBad();
+    else
+      fetch(`${endpoint}?kind=who&t=${encodeURIComponent(token)}`)
+        .then((r) => r.json())
+        .then((d) => {
+          if (d && d.ok && d.name) {
+            first = String(d.name).split(" ")[0];
+            hi();
+          } else if (d && d.error === "unknown_token") showBad();
+        })
+        .catch(() => {}); // offline lookup: let them answer anyway, the send will check the code
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      if (!endpoint || !token) return err("that link doesn't look right.");
+
+      busy = true;
+      send.disabled = true;
+      send.textContent = "sending…";
+      try {
+        // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight.
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            kind: "weekly",
+            token,
+            overall: val("overall"),
+            picks: val("picks"),
+            pill: val("pill"),
+            notifs: val("notifs"),
+            hopes: val("hopes"),
+            best: val("best"),
+            missed: val("missed"),
+            expected: val("expected"),
+            other: val("other"),
+            website: val("website"),
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || "failed");
+        go(at + 1);
+      } catch (error) {
+        err(String(error).includes("unknown_token") ? "that link doesn't look right." : "that didn't send. try again?");
+      } finally {
+        busy = false;
+        send.disabled = false;
+        send.textContent = "send";
+      }
+    });
+  }
+</script>
+
+<style>
+  .accent {
+    color: var(--primary-2);
+  }
+
+  /* the two ends of a 1-to-5 row */
+  .wk__ends {
+    display: flex;
+    justify-content: space-between;
+    margin: -8px 6px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-3);
+  }
+
+  .wk__pill {
+    display: block;
+    width: 280px;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .wk__note {
+    margin: -6px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-3);
+  }
+
+  .bx__chips--five {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .bx__chips--five .bx__chip span {
+    min-height: 58px;
+    padding: 10px 0;
+    font-size: 20px;
+  }
+
+  .bx__chips--one {
+    grid-template-columns: 1fr;
+  }
+
+  .bx__step[data-step="overall"],
+  .bx__step[data-step="bad"] {
+    align-items: center;
+    text-align: center;
+  }
+
+  .bx__step[data-step="overall"] .bx__chips,
+  .bx__step[data-step="overall"] .wk__ends {
+    align-self: stretch;
+  }
+
+  .bx__step[data-step="pill"] .bx__title,
+  .bx__step[data-step="notifs"] .bx__title {
+    font-size: clamp(24px, 5.8vw, 29px);
+  }
+
+  .bx__step[data-step="done"] {
+    padding-bottom: 0;
+  }
+</style>
