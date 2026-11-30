@@ -22,6 +22,11 @@
  * so the same URL keeps working.
  */
 
+// Tab names. If you rename a tab in the Sheet, change it here too, then Deploy > Manage deployments > Edit > New version.
+var BETA_TAB = "Beta users";
+var WEEKLY_TAB = "beta Weekly results";
+var TRENDS_TAB = "beta results Trends";
+
 var SHEET_ID = "1RswFLXkGZWzIftFU_EbhidQAKjhMwmvu5ulyYV7a3Mc";
 
 function doPost(e) {
@@ -107,9 +112,9 @@ function beta(body) {
 
 // The Beta tab, created on first use, with the Token and Weekly link headers added if an older copy lacks them.
 function betaSheet(book) {
-  var sheet = book.getSheetByName("Beta");
+  var sheet = book.getSheetByName(BETA_TAB);
   if (!sheet) {
-    sheet = book.insertSheet("Beta");
+    sheet = book.insertSheet(BETA_TAB);
     sheet.setFrozenRows(1);
   }
   sheet.getRange(1, 1, 1, BETA_HEADERS.length).setValues([BETA_HEADERS]).setFontWeight("bold");
@@ -142,9 +147,9 @@ function setupWeekly() {
 }
 
 function weeklySheet(book) {
-  var sheet = book.getSheetByName("Weekly");
+  var sheet = book.getSheetByName(WEEKLY_TAB);
   if (!sheet) {
-    sheet = book.insertSheet("Weekly");
+    sheet = book.insertSheet(WEEKLY_TAB);
     sheet.getRange(1, 1, 1, WEEKLY_HEADERS.length).setValues([WEEKLY_HEADERS]).setFontWeight("bold");
     sheet.setFrozenRows(1);
   } else if (!sheet.getRange(1, WEEKLY_HEADERS.length).getValue()) {
@@ -157,7 +162,7 @@ function weeklySheet(book) {
 function testerForToken(token) {
   token = String(token || "").trim();
   if (!/^[a-z0-9]{8,32}$/i.test(token)) return null;
-  var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName("Beta");
+  var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(BETA_TAB);
   if (!sheet || sheet.getLastRow() < 2) return null;
   var vals = sheet.getRange(2, 1, sheet.getLastRow() - 1, 9).getValues();
   for (var i = 0; i < vals.length; i++) {
@@ -250,8 +255,8 @@ function weekly(body) {
 // One block per question: a row per tester, a column per week, then the change since last week and since week 1.
 function rebuildTrends() {
   var book = SpreadsheetApp.openById(SHEET_ID);
-  var weekly = book.getSheetByName("Weekly");
-  var trends = book.getSheetByName("Trends") || book.insertSheet("Trends");
+  var weekly = book.getSheetByName(WEEKLY_TAB);
+  var trends = book.getSheetByName(TRENDS_TAB) || book.insertSheet(TRENDS_TAB);
   trends.clear();
   if (!weekly || weekly.getLastRow() < 2) return;
 
