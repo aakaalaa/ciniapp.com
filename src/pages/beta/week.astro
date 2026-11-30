@@ -139,6 +139,10 @@ const hopes = [
           <div class="bx__over">
             <h2 class="bx__title">thank you<span data-hi></span>!</h2>
           </div>
+          <div class="wk__sign">
+            <p>as always, if anything is broken or you have any thoughts, you can text me directly.</p>
+            <span class="wk__name" role="img" aria-label="Abimbola Akala"></span>
+          </div>
         </div>
 
         <!-- shown instead of the questions when the link has no code, or a code we don't know -->
@@ -397,6 +401,36 @@ const hopes = [
   }
 
   .bx__step[data-step="done"] {
-    padding-bottom: 0;
+    padding-bottom: 150px;
+  }
+
+  /* A short note and the handwritten signature (same one as the About page) under the thank-you animation. */
+  .wk__sign {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 22px;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .wk__sign p {
+    margin: 0;
+    max-width: 30ch;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #4d4a5c;
+  }
+
+  .wk__name {
+    display: block;
+    width: 130px;
+    aspect-ratio: 1400 / 509;
+    background: #1c1b22;
+    -webkit-mask: url("/about/signature.png") center / contain no-repeat;
+    mask: url("/about/signature.png") center / contain no-repeat;
   }
 </style>
