@@ -64,7 +64,7 @@ function doPost(e) {
 var BETA_HEADERS = ["Date", "Name", "Email", "Phone", "Hardest part", "Fair price a month", "Billing", "Page", "Token", "Weekly link"];
 var WEEKLY_URL = "https://ciniapp.com/beta/week/?t=";
 var WEEK1_START = "2026-11-30"; // a Monday; weeks run Monday to Sunday
-var WEEKLY_HEADERS = ["Date", "Week", "Name", "Overall", "Picks", "Pill", "Notifications", "Vs hopes", "Best pick", "Missed", "Expected", "Other", "Token"];
+var WEEKLY_HEADERS = ["Date", "Week", "Name", "Overall", "Picks", "Pill", "Notifications", "Vs hopes", "Best pick", "Missed", "Expected", "Other", "Token", "Score notes"];
 
 function beta(body) {
   // Bots fill the hidden "website" field; people never see it. Pretend it worked.
@@ -147,6 +147,8 @@ function weeklySheet(book) {
     sheet = book.insertSheet("Weekly");
     sheet.getRange(1, 1, 1, WEEKLY_HEADERS.length).setValues([WEEKLY_HEADERS]).setFontWeight("bold");
     sheet.setFrozenRows(1);
+  } else if (!sheet.getRange(1, WEEKLY_HEADERS.length).getValue()) {
+    sheet.getRange(1, WEEKLY_HEADERS.length).setValue("Score notes").setFontWeight("bold");
   }
   return sheet;
 }
@@ -194,6 +196,15 @@ function weekly(body) {
     return safe(String(body[k] || "").trim().slice(0, 600));
   };
 
+  // Optional notes left beside the five scores, saved as "overall: ..." lines in one cell.
+  var labels = { overall: "overall", picks: "picks", pill: "badge", notifs: "notifications", hopes: "vs hopes" };
+  var notes = [];
+  var given = body.notes && typeof body.notes === "object" ? body.notes : {};
+  for (var key in labels) {
+    var nt = String(given[key] || "").trim().slice(0, 600);
+    if (nt) notes.push(labels[key] + ": " + nt);
+  }
+
   var now = new Date();
   var week = weekNumber(now);
   var token = String(body.token).trim();
@@ -211,6 +222,7 @@ function weekly(body) {
     text("expected"),
     text("other"),
     token,
+    safe(notes.join("\n")),
   ];
 
   var sheet = weeklySheet(SpreadsheetApp.openById(SHEET_ID));

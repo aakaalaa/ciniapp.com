@@ -44,6 +44,8 @@ const hopes = [
             ))}
           </div>
           <div class="wk__ends"><span>rough</span><span>great</span></div>
+          <textarea class="bx__input bx__area wk__small" name="note_overall" rows="2" maxlength="600" placeholder="add a note" aria-label="add a note"></textarea>
+          <button type="button" class="bx__go" data-next hidden>next</button>
         </div>
 
         <div role="group" class="bx__step" data-step="picks">
@@ -54,6 +56,8 @@ const hopes = [
             ))}
           </div>
           <div class="wk__ends"><span>not at all</span><span>spot on</span></div>
+          <textarea class="bx__input bx__area wk__small" name="note_picks" rows="2" maxlength="600" placeholder="add a note" aria-label="add a note"></textarea>
+          <button type="button" class="bx__go" data-next hidden>next</button>
         </div>
 
         <div role="group" class="bx__step" data-step="pill">
@@ -66,6 +70,8 @@ const hopes = [
             ))}
           </div>
           <div class="wk__ends"><span>not me</span><span>so me</span></div>
+          <textarea class="bx__input bx__area wk__small" name="note_pill" rows="2" maxlength="600" placeholder="add a note" aria-label="add a note"></textarea>
+          <button type="button" class="bx__go" data-next hidden>next</button>
         </div>
 
         <div role="group" class="bx__step" data-step="notifs">
@@ -79,6 +85,8 @@ const hopes = [
           <div class="bx__chips bx__chips--one" role="radiogroup">
             <label class="bx__chip"><input type="radio" name="notifs" value="none" data-auto /><span>i didn't get any</span></label>
           </div>
+          <textarea class="bx__input bx__area wk__small" name="note_notifs" rows="2" maxlength="600" placeholder="add a note" aria-label="add a note"></textarea>
+          <button type="button" class="bx__go" data-next hidden>next</button>
         </div>
 
         <div role="group" class="bx__step" data-step="hopes">
@@ -88,6 +96,8 @@ const hopes = [
               <label class="bx__chip"><input type="radio" name="hopes" value={n} data-auto /><span>{label}</span></label>
             ))}
           </div>
+          <textarea class="bx__input bx__area wk__small" name="note_hopes" rows="2" maxlength="600" placeholder="add a note" aria-label="add a note"></textarea>
+          <button type="button" class="bx__go" data-next hidden>next</button>
         </div>
 
         <div role="group" class="bx__step" data-step="best">
@@ -207,7 +217,7 @@ const hopes = [
       form.classList.toggle("is-done", id === "done");
       back.hidden = at === 0 || id === "done";
       err();
-      const field = next.querySelector<HTMLElement>("textarea");
+      const field = next.querySelector<HTMLElement>("textarea:not(.wk__small)");
       if (field) setTimeout(() => field.focus({ preventScroll: true }), 260);
     };
 
@@ -229,8 +239,17 @@ const hopes = [
     back.addEventListener("click", () => go(at - 1));
 
     // Tapping a number moves on by itself.
+    // If they have started a note on that screen, stay put and show "next" instead.
     form.querySelectorAll<HTMLInputElement>("[data-auto]").forEach((r) =>
-      r.addEventListener("change", () => setTimeout(advance, 320)),
+      r.addEventListener("change", () => {
+        const step = r.closest<HTMLElement>(".bx__step")!;
+        const box = step.querySelector<HTMLTextAreaElement>(".wk__small");
+        if (box && (box.value.trim() || document.activeElement === box)) {
+          step.querySelector<HTMLElement>("[data-next]")!.hidden = false;
+          return;
+        }
+        setTimeout(advance, 320);
+      }),
     );
 
     // In the text boxes Enter is a new line; Cmd/Ctrl+Enter moves on.
@@ -288,6 +307,9 @@ const hopes = [
             missed: val("missed"),
             expected: val("expected"),
             other: val("other"),
+            notes: Object.fromEntries(
+              needed.map((k) => [k, val(`note_${k}`)]).filter(([, v]) => v),
+            ),
             website: val("website"),
           }),
         });
@@ -333,6 +355,14 @@ const hopes = [
     font-size: 16px;
     font-weight: 600;
     color: var(--text-3);
+  }
+
+  .bx__area.wk__small {
+    min-height: 0;
+    height: 64px;
+    padding: 14px 20px;
+    border-radius: 22px;
+    font-size: 16px;
   }
 
   .bx__chips--five {
