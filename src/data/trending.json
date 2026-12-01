@@ -1,23 +1,7 @@
 {
-  "updated": "2026-11-24",
+  "updated": "2026-12-01",
   "source": "TMDB weekly trending, Rotten Tomatoes 70%+ via MDBList",
   "titles": [
-    {
-      "id": 1368337,
-      "type": "movie",
-      "title": "The Odyssey",
-      "year": 2026,
-      "rt": 94,
-      "poster": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
-    },
-    {
-      "id": 1595124,
-      "type": "movie",
-      "title": "Steps",
-      "year": 2026,
-      "rt": 75,
-      "poster": "/jtfCcWZ3ZyKdgi0u7JVOxEOSSJP.jpg"
-    },
     {
       "id": 969681,
       "type": "movie",
@@ -27,20 +11,36 @@
       "poster": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
     },
     {
-      "id": 247718,
-      "type": "tv",
-      "title": "MobLand",
-      "year": 2025,
-      "rt": 83,
-      "poster": "/5Xc7WpWsgflfgEMoBlf9TmWhfbH.jpg"
+      "id": 1255833,
+      "type": "movie",
+      "title": "Whalefall",
+      "year": 2026,
+      "rt": 75,
+      "poster": "/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg"
+    },
+    {
+      "id": 1765072,
+      "type": "movie",
+      "title": "You Can See Everything",
+      "year": 2026,
+      "rt": 97,
+      "poster": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg"
     },
     {
       "id": 84773,
       "type": "tv",
       "title": "The Lord of the Rings: The Rings of Power",
       "year": 2022,
-      "rt": 84,
+      "rt": 85,
       "poster": "/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg"
+    },
+    {
+      "id": 291507,
+      "type": "tv",
+      "title": "The Body",
+      "year": 2026,
+      "rt": 84,
+      "poster": "/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg"
     }
   ]
 }
