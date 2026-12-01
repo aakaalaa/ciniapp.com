@@ -54,7 +54,7 @@ export const site = {
 
   // Flip to true once Profile > Settings > Delete account exists in the app.
   // (Apple requires in-app deletion before review.)
-  inAppDeletion: false,
+  inAppDeletion: true,
 
   // Google Apps Script web app ("Cini waitlist" project, see waitlist-apps-script.gs) that appends to the
   // "Kini Waitlist" Google Sheet. Empty = the form shows an error instead of pretending to save.
