@@ -2,7 +2,7 @@
 layout: ../layouts/Legal.astro
 title: Terms of Use
 description: The rules for using Cini, including accounts, Cini Points, subscriptions and your rights.
-summary: "<strong>The short version:</strong> be 13 or older, keep your account to yourself, and use Cini for personal fun. Cini Points and credits have no cash value. Recommendations are suggestions, and streaming services are run by other companies. If you ever subscribe, Apple handles billing and you can cancel any time."
+summary: "<strong>The short version:</strong> be 13 or older, keep your account to yourself, and use Cini for personal fun. Cini Points have no cash value. Recommendations are suggestions, and streaming services are run by other companies. Subscriptions are paid by card through Stripe, start with a 7-day free trial, and you can cancel any time."
 ---
 
 ## About these terms
@@ -40,9 +40,9 @@ Movie and TV information, including where a title is streaming, comes from TMDB 
 
 Streaming services, Apple TV and the Shortcuts app are run by other companies. You need your own subscriptions to watch on them, and their terms apply. Cini isn't affiliated with or endorsed by them, and we aren't responsible for their services or content.
 
-## Cini Points and credits
+## Cini Points
 
-You can earn Cini Points and credits by using the app, for example by rating titles. They're a fun part of Cini, not money:
+You can earn Cini Points by using the app, for example by rating titles. They're a fun part of Cini, not money:
 
 - They have no cash value and can't be exchanged for cash, sold, transferred or given to another account.
 - We may change how they're earned, what they unlock, or how many you have, for example to fix a mistake or stop abuse.
@@ -50,11 +50,13 @@ You can earn Cini Points and credits by using the app, for example by rating tit
 
 ## Paid plans
 
-Cini is free today. If we add a paid plan, the app will show its price, what's included and how often you'll be billed before you buy. Purchases are made through Apple, so Apple's terms apply.
+Cini is a subscription. The price, what's included and how often you're billed are shown before you start, currently $4.99 a month or $44.99 a year, after a 7-day free trial. Payments are taken by card through our payment provider, Stripe, on our website, and Stripe's terms apply to the payment.
 
-- **Subscriptions renew automatically** at the end of each period unless you cancel at least 24 hours before it ends.
-- **Cancel any time** in your iPhone's Settings → your name → Subscriptions. You keep access until the end of the period you paid for.
-- **Refunds** are handled by Apple under its policies.
+- **A card is needed to start the free trial.** If you don't cancel before the trial ends, your plan starts and your card is charged.
+- **Subscriptions renew automatically** at the end of each period unless you cancel before it ends.
+- **Cancel any time** in the app under Profile → Settings → Manage plan. You keep access until the end of the period you paid for.
+- **Refunds:** message us within 7 days of a charge and we'll refund it.
+- **Access codes.** We sometimes give out codes that include free access for a set time. They have no cash value, can't be sold or transferred, and end when the time is up or your account is deleted.
 - If we change a price, we'll tell you in advance, and you can cancel before it applies.
 
 ## Your content

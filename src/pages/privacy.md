@@ -40,7 +40,8 @@ If you have a question about this policy or your data, [message us](/contact#mes
 ### Information created as you use Cini
 
 - **Your taste profile:** a set of numbers that summarizes what you like, built from your preferences and activity. It's how Cini gets better at picking for you.
-- **Cini Points and credits:** your in-app balances.
+- **Cini Points:** your in-app balance.
+- **Plan details:** which plan you're on, when it renews or ends, and whether it came from a subscription or an access code.
 - **Account dates:** when you joined and when you last used the app.
 - **Device token:** if you allow notifications, a token that lets us send them to your phone.
 
@@ -54,7 +55,7 @@ We don't collect your contacts, photos, precise location, health data or payment
 
 - To run your account and keep it secure
 - To recommend movies and shows that match your mood and taste, and to improve those picks as you use Cini
-- To show your watchlist, history, ratings, Cini Points and credits on all your devices
+- To show your watchlist, history, ratings and Cini Points on all your devices
 - To send notifications, if you turn them on
 - To answer your questions and fix problems
 - To prevent abuse and keep Cini safe
@@ -71,6 +72,7 @@ We share your information only as described here.
   - **Google Firebase and Google Cloud** host your account, store your data, run our backend and recommendation service, send sign-up text codes and deliver notifications.
   - **Typesense** powers search. It receives what you type into search.
   - **Google's Gemini AI** reads support messages to sort them by topic and urgency and to draft a reply, so the most urgent ones get answered first. A person reads and answers every message. We keep and track support messages in **Google Workspace** (Sheets and Gmail).
+- **Stripe**, which takes subscription payments. When you subscribe, Stripe collects your card details and billing information on its own page. We never see or store your card number. Stripe gives us your plan status and your email address so we can give you access. Stripe's privacy policy applies to the payment.
 - **Apple and Google**, when you sign in with them. Their own privacy policies apply to that sign-in.
 - **TMDB**, which hosts the posters and images you see in the app. Your device loads them from TMDB's servers, so TMDB sees your IP address.
 - **People you choose to share with.** When you share a title, it goes to whoever you send it to.

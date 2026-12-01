@@ -41,7 +41,7 @@ export const site = {
   legal: {
     provider: "Abimbola Akala, doing business as Cini",
     governingLaw: "California",
-    lastUpdated: "November 9, 2026",
+    lastUpdated: "December 1, 2026",
     minAge: 13,
   },
 
