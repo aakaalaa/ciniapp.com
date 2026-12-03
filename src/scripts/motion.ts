@@ -287,7 +287,7 @@ if (motionOK && finePointer) {
   document.addEventListener("pointerover", (e) => setState(e.target));
 
   // Click sparks, tinted by whatever mood or accent is under the pointer.
-  const colors = ["#9C88FF", "#C8BCFF", "#F7798E", "#FFD25A", "#7CE0C3"];
+  const colors = ["#8282FF", "#C8BCFF", "#F7798E", "#FFD25A", "#7CE0C3"];
   addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse") return;
     gsap.fromTo(ring, { scale: 0.8 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" });

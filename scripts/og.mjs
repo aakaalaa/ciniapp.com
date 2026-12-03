@@ -18,7 +18,7 @@ const cards = [
   { name: "beta", lines: ["what to watch.", "found."], sub: "Pick your mood. Get one great movie or show.", art: "reelRemote" },
 ];
 
-const C = { bg: "#0c0c0e", text: "#f0f0f0", text2: "#a0a0a0", text3: "#6c6c72", primary: "#9c88ff" };
+const C = { bg: "#0c0c0e", text: "#f0f0f0", text2: "#a0a0a0", text3: "#6c6c72", primary: "#8282ff" };
 
 const fonts = [
   { name: "Comfortaa", weight: 500, data: await file("node_modules/@fontsource/comfortaa/files/comfortaa-latin-500-normal.woff") },
