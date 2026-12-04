@@ -167,6 +167,10 @@
   color: var(--text-2);
 }
 
+.wk__who {
+  font-size: 15px;
+}
+
 .bx__lede {
   margin: 0 0 6px;
   font-size: 18px;

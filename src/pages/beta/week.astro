@@ -38,6 +38,7 @@ const hopes = [
         <div role="group" class="bx__step is-on" data-step="overall">
           <Image src={logo} alt="" width={96} height={96} class="bx__logo" loading="eager" />
           <h2 class="bx__title">hey<span data-hi></span>, how was <span class="accent">cini</span> this week?</h2>
+          <p class="bx__note wk__who" data-who hidden></p>
           <div class="bx__chips bx__chips--five" role="radiogroup">
             {scale.map((n) => (
               <label class="bx__chip"><input type="radio" name="overall" value={n} data-auto /><span>{n}</span></label>
@@ -176,6 +177,8 @@ const hopes = [
       return el ? String(el.value || "").trim() : "";
     };
 
+    const who = form.querySelector<HTMLElement>("[data-who]");
+
     const hi = () =>
       form.querySelectorAll<HTMLElement>("[data-hi]").forEach((el) => {
         const done = el.closest("[data-step]")?.getAttribute("data-step") === "done";
@@ -282,6 +285,10 @@ const hopes = [
           if (d && d.ok && d.name) {
             first = String(d.name).split(" ")[0];
             hi();
+            if (who) {
+              who.textContent = `saving your answers as ${String(d.name)}. not you? tell me.`;
+              who.hidden = false;
+            }
           } else if (d && d.error === "unknown_token") showBad();
         })
         .catch(() => {}); // offline lookup: let them answer anyway, the send will check the code
