@@ -50,7 +50,7 @@ You can earn Cini Points by using the app, for example by rating titles. They're
 
 ## Paid plans
 
-Cini is a subscription. The price, what's included and how often you're billed are shown before you start, currently $4.99 a month or $44.99 a year, after a 7-day free trial. Payments are taken by card through our payment provider, Stripe, on our website, and Stripe's terms apply to the payment.
+Cini is a subscription. The price, what's included and how often you're billed are shown before you start, currently $4 a month or $33 a year, after a 7-day free trial. Payments are taken by card through our payment provider, Stripe, on our website, and Stripe's terms apply to the payment.
 
 - **A card is needed to start the free trial.** If you don't cancel before the trial ends, your plan starts and your card is charged.
 - **Subscriptions renew automatically** at the end of each period unless you cancel before it ends.
