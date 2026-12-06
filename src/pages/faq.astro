@@ -1,0 +1,67 @@
+---
+// Questions people ask before downloading. The answers live in src/data/faq.ts (shared with /contact) and are published
+// as FAQPage structured data here.
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Faq from "../components/Faq.astro";
+import CtaCard from "../components/CtaCard.astro";
+import { faqGroups, faqSchema } from "../data/faq";
+---
+
+<Base
+  title="FAQ: How Cini Works, What It Costs and More"
+  description="Answers about Cini, the movie and TV recommendation app for iPhone: the free trial and price, moods, playing on your TV, accounts and privacy."
+  schema={[faqSchema]}
+>
+  <PageHero title={`questions, <span class="accent">answered.</span>`} compact />
+
+  <section class="faqp">
+    <div class="wrap faqp__wrap">
+      {
+        faqGroups.map((g) => (
+          <section class="faqp__group">
+            <h2>{g.title}</h2>
+            <Faq items={g.items} />
+          </section>
+        ))
+      }
+      <p class="faqp__more" data-reveal>
+        something else? <a href="/contact#message">message us</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaCard source="faq" />
+</Base>
+
+<style>
+  .faqp {
+    padding: 0 0 60px;
+  }
+
+  .faqp__wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .faqp__wrap > * {
+    max-width: 860px;
+  }
+
+  .faqp__group h2 {
+    margin-bottom: 18px;
+    font-size: clamp(22px, 2.4vw, 30px);
+    color: var(--text-2);
+  }
+
+  .faqp__more {
+    color: var(--text-2);
+  }
+
+  .faqp__more a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

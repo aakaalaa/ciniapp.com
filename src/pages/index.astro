@@ -1,12 +1,12 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Phone from "../components/Phone.astro";
-import WaitlistForm from "../components/WaitlistForm.astro";
+import AppStoreBadge from "../components/AppStoreBadge.astro";
 import CtaCard from "../components/CtaCard.astro";
 import PosterCarousel from "../components/PosterCarousel.astro";
 import { moods, moodPairs as pairs } from "../moods";
-import { site } from "../site";
+import { site, storeLink } from "../site";
 
 import sMood from "../assets/screens/mood.png";
 import sTitle from "../assets/screens/title.png";
@@ -42,17 +42,41 @@ const chapters = [
 
 const tourScreens = chapters.map((c) => ({ src: c.screen, alt: c.alt }));
 
-// Tells search engines Cini is a free iPhone app. Only facts that are true of the shipped app.
+// Tells search engines about the iPhone app. Only facts that are true of the shipped app: the download is free, with a
+// 7-day free trial, then a paid plan (the prices live in site.pro and match Stripe). No ratings until there are real ones.
+const shots = await Promise.all(
+  [sMood, sTitle, sWatch, sDiscover].map((s) => getImage({ src: s, format: "webp", width: 600, quality: 72 })),
+);
+const plan = (name: string, price: string, period: "P1M" | "P1Y") => ({
+  "@type": "Offer",
+  name,
+  price: price.replace("$", ""),
+  priceCurrency: "USD",
+  description: `${name} after a ${site.pro.trialDays}-day free trial`,
+  priceSpecification: {
+    "@type": "UnitPriceSpecification",
+    price: price.replace("$", ""),
+    priceCurrency: "USD",
+    billingDuration: period,
+  },
+});
 const appSchema = {
   "@type": "MobileApplication",
+  "@id": `${site.url}/#app`,
   name: site.name,
   url: site.url,
   description: site.description,
-  operatingSystem: "iOS",
+  operatingSystem: "iOS 16.0 or later",
   applicationCategory: "EntertainmentApplication",
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  screenshot: shots.map((s) => new URL(s.src, site.url).href),
+  installUrl: site.store.appStoreUrl,
+  downloadUrl: site.store.appStoreUrl,
+  offers: [
+    { "@type": "Offer", name: "download", price: "0", priceCurrency: "USD", description: `free to download, with a ${site.pro.trialDays}-day free trial` },
+    plan("monthly plan", site.pro.monthly, "P1M"),
+    plan("yearly plan", site.pro.yearly, "P1Y"),
+  ],
   publisher: { "@id": `${site.url}/#org` },
-  ...(site.store.appStoreUrl ? { installUrl: site.store.appStoreUrl, downloadUrl: site.store.appStoreUrl } : {}),
 };
 ---
 
@@ -61,7 +85,7 @@ const appSchema = {
   <section class="hero" data-hero>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow" data-reveal>coming soon to iPhone</p>
+        <p class="eyebrow" data-reveal>now on the App Store</p>
         <h1 class="display" data-split>
           what to watch.<br /><span class="accent">found.</span>
         </h1>
@@ -69,7 +93,8 @@ const appSchema = {
           Tell cini how you feel. Get one great movie or show picked just for you, then play it on your TV.
         </p>
         <div class="hero__form" data-reveal>
-          <WaitlistForm source="hero" />
+          <AppStoreBadge placement="home-hero" height={56} />
+          <a class="hero__android" href="#waitlist" data-cursor="link">on android? join the waitlist</a>
         </div>
       </div>
 
@@ -148,12 +173,12 @@ const appSchema = {
 
       <div class="play__result" aria-live="polite">
         <p class="play__line" data-result></p>
-        <a href="#waitlist" class="btn play__go" data-cursor="link" data-magnetic>let's roll</a>
+        <a href={storeLink("home-play")} class="btn play__go" data-cursor="link" data-magnetic>let's roll</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ WAITLIST ============ -->
+  <!-- ============ GET THE APP (and the Android waitlist) ============ -->
   <CtaCard source="home-cta" id="waitlist" />
 </Base>
 
@@ -228,8 +253,21 @@ const appSchema = {
   }
 
   .hero__form {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
     width: 100%;
     margin-top: 8px;
+  }
+
+  .hero__android {
+    font-size: 14px;
+    color: var(--text-3);
+    transition: color 0.2s ease;
+  }
+
+  .hero__android:hover {
+    color: var(--text);
   }
 
   .hero__stage {

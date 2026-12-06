@@ -1,5 +1,6 @@
 ---
-import { site } from "../site";
+import { site, storeLink } from "../site";
+import AppStoreBadge from "./AppStoreBadge.astro";
 
 const year = new Date().getFullYear();
 const cols = [
@@ -7,7 +8,7 @@ const cols = [
     title: "product",
     links: [
       { href: "/how-it-works", label: "how it works" },
-      { href: "/#waitlist", label: "join the waitlist" },
+      { href: storeLink("footer-link"), label: "get the app" },
     ],
   },
   {
@@ -20,7 +21,7 @@ const cols = [
   {
     title: "help",
     links: [
-      { href: "/contact", label: "faq" },
+      { href: "/faq", label: "faq" },
       { href: "/delete-account", label: "delete your account" },
     ],
   },
@@ -47,6 +48,7 @@ const socials = [
       <div class="foot__hello">
         <p class="foot__kicker">questions, ideas, love letters?</p>
         <a class="foot__mail" href={site.messageUrl} data-cursor="link">message us →</a>
+        <AppStoreBadge placement="footer" height={44} class="foot__badge" />
         {
           socials.length > 0 && (
             <ul class="foot__social" aria-label="Cini on social media">
@@ -139,6 +141,12 @@ const socials = [
 
   .foot__mail:hover {
     background-size: 100% 2px;
+  }
+
+  .foot__hello :global(.foot__badge) {
+    display: block;
+    width: fit-content;
+    margin-top: 28px;
   }
 
   .foot__social {

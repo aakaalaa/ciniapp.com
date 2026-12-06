@@ -1,5 +1,6 @@
 ---
 import WaitlistForm from "./WaitlistForm.astro";
+import AppStoreBadge from "./AppStoreBadge.astro";
 
 interface Props {
   source: string;
@@ -9,7 +10,7 @@ interface Props {
 }
 const {
   source,
-  title = "be the first to know when cini lands on the App Store.",
+  title = "get cini on your iPhone.",
   lede = "",
   id,
 } = Astro.props;
@@ -18,10 +19,14 @@ const {
 <section class="cta" id={id}>
   <div class="wrap">
     <div class="cta__card" data-reveal>
-      <img class="cta__crowd" src="/cta/crowd.webp" alt="" width="512" height="512" loading="lazy" decoding="async" />
+      <img class="cta__crowd" src="/cta/crowd.webp" alt="" width="400" height="400" loading="lazy" decoding="async" />
       <h2 class="h2">{title}</h2>
       {lede && <p class="lede">{lede}</p>}
-      <WaitlistForm source={source} />
+      <AppStoreBadge placement={source} height={54} />
+      <div class="cta__android">
+        <p>on android? leave your email and we'll tell you when it's ready.</p>
+        <WaitlistForm source={`android-${source}`} />
+      </div>
     </div>
   </div>
 </section>
@@ -57,6 +62,20 @@ const {
   .cta__card .lede {
     margin-bottom: 12px;
     text-align: center;
+    color: #4d4a5c;
+  }
+
+  .cta__android {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .cta__android p {
+    margin: 0;
+    font-size: 14px;
     color: #4d4a5c;
   }
 

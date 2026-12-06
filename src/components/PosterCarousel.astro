@@ -28,6 +28,7 @@ const cards = (data.titles as Title[])
               widths={[300, 520, 780]}
               sizes="(max-width: 900px) 190px, 250px"
               loading={i < 3 ? "eager" : "lazy"}
+              fetchpriority={i === 0 ? "high" : "auto"}
               class="pc__img"
             />
           </figure>

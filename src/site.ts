@@ -22,10 +22,15 @@ export const site = {
     linkedin: "https://www.linkedin.com/company/ciniapp",
   },
 
-  // "coming-soon" until the store listings exist. Then add the URLs.
+  // The App Store listing is live. Android has no listing yet: those visitors get the waitlist.
+  // Use storeLink("placement") for every App Store button, so App Store Connect can show which one drove the download.
   store: {
-    status: "coming-soon" as "coming-soon" | "live",
-    appStoreUrl: "",
+    status: "live" as "coming-soon" | "live",
+    appStoreUrl: "https://apps.apple.com/us/app/cini-what-to-watch/id6767471170",
+    appStoreId: "6767471170",
+    // Campaign links only count in App Store Connect when they carry the account's provider token.
+    // Get it in App Store Connect > Analytics > Sources > Campaigns > Create campaign link (the number after pt=), paste it here.
+    providerToken: "",
     playStoreUrl: "",
   },
 
@@ -64,6 +69,16 @@ export const site = {
 
   waitlistEndpoint: "https://script.google.com/macros/s/AKfycbzbEkczlJSABxlXFmrNK9nUtwQptycNMp6JjFRhVqMIlPvp_GQidExaaRy45O8zWqFh/exec",
 };
+
+/** The App Store link for one placement on the site (e.g. "home-hero", "nav", "footer"), with its campaign token. */
+export function storeLink(placement: string): string {
+  const { appStoreUrl, providerToken } = site.store;
+  const params = new URLSearchParams();
+  if (providerToken) params.set("pt", providerToken);
+  params.set("ct", placement);
+  params.set("mt", "8");
+  return `${appStoreUrl}?${params.toString()}`;
+}
 
 export const nav = [
   { href: "/about", label: "about" },

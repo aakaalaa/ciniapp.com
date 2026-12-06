@@ -4,6 +4,7 @@
 // Sizes are in cqw so it scales with the phone (Phone sets container-type).
 import { Image } from "astro:assets";
 import { moodById } from "../moods";
+import { storeLink } from "../site";
 
 // Positions around the circle, matching the app's layout.
 const ring = [
@@ -55,7 +56,7 @@ const { demo = true } = Astro.props;
   <div class="ms__toggle" aria-hidden="true">
     <span class="is-on">movie</span><span>tv show</span>
   </div>
-  <a href="#waitlist" class="ms__roll" data-cursor="link">let's roll</a>
+  <a href={storeLink("home-phone")} class="ms__roll" data-cursor="link">let's roll</a>
 
   <nav class="ms__nav" aria-hidden="true">
     <span class="is-on">

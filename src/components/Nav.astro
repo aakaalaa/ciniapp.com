@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
-import { nav } from "../site";
+import { nav, storeLink } from "../site";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
@@ -28,7 +28,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
       }
     </nav>
 
-    <a href="/#waitlist" class="btn btn--sm nav__cta" data-cursor="link" data-magnetic>join the waitlist</a>
+    <a href={storeLink("nav")} class="btn btn--sm nav__cta" data-cursor="link" data-magnetic>get the app</a>
 
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-cursor="link">
       <span class="sr-only">menu</span>
@@ -46,7 +46,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
         ))
       }
     </nav>
-    <a href="/#waitlist" class="btn">join the waitlist</a>
+    <a href={storeLink("nav-menu")} class="btn">get the app</a>
   </div>
 </header>
 
