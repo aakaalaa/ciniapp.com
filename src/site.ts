@@ -30,7 +30,7 @@ export const site = {
     appStoreId: "6767471170",
     // Campaign links only count in App Store Connect when they carry the account's provider token.
     // Get it in App Store Connect > Analytics > Sources > Campaigns > Create campaign link (the number after pt=), paste it here.
-    providerToken: "",
+    providerToken: "128875352",
     playStoreUrl: "",
   },
 
