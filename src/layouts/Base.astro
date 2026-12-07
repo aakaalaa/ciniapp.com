@@ -80,6 +80,9 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {/* Google Analytics for the public pages only. Invite, beta and other noindex pages carry personal links (?ref=), so they never load it. */}
+    {!noindex && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-MN63HTT59Y"></script>}
+    {!noindex && <script is:inline>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-MN63HTT59Y", { allow_google_signals: false, allow_ad_personalization_signals: false });</script>}
     <script is:inline>
       // Turn on entrance animations only when JS runs and motion is welcome.
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

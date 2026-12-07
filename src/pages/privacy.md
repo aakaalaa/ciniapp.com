@@ -2,7 +2,7 @@
 layout: ../layouts/Legal.astro
 title: Privacy Policy
 description: What Cini collects, why, who we share it with, and the choices you have.
-updated: November 27, 2026
+updated: December 6, 2026
 summary: "<strong>The short version:</strong> Cini uses what you tell it and what you do in the app to recommend things to watch. We don't sell your data, we don't show ads, and we don't track you across other apps or websites. You can get a copy of your data or delete it at any time."
 ---
 
@@ -118,7 +118,7 @@ Cini and its service providers store and process information in the United State
 
 ## Our website
 
-ciniapp.com doesn't use cookies, ads or analytics, and it loads nothing from other companies. If you join the waitlist or sign up for the beta, what you send is stored in a Google Sheet we control. The site is hosted by GitHub, which may keep server logs such as IP addresses for security.
+ciniapp.com uses Google Analytics to count visits and see which pages people read. It sets cookies for this, we turn off Google's advertising features, and it doesn't run on invite or sign-up links. We don't use ads. If you join the waitlist or sign up for the beta, what you send is stored in a Google Sheet we control. The site is hosted by GitHub, which may keep server logs such as IP addresses for security.
 
 ## Changes to this policy
 
