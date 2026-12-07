@@ -1,7 +1,7 @@
 ---
 // Where a friend's text invite lands (https://ciniapp.com/invite?ref=<uid>). One link for every phone: iPhones go to the
 // App Store, Android phones to the Play Store, anything else sees both buttons. A store with no listing yet (empty URL in
-// site.invite) is never linked: that phone gets the waitlist instead. Never ship a dead link.
+// site.invite) is never linked: that phone gets no button for it. Never ship a dead link.
 // iPhones that already have Cini open the app straight from this link (Universal Links, public/.well-known).
 // The ref is only passed along to the Play Store's install referrer; it is never shown on the page.
 import Base from "../layouts/Base.astro";
@@ -27,9 +27,7 @@ const { appStoreUrl, appStoreId, playStoreUrl } = site.invite;
     <div class="wrap">
       <div class="inv__row" data-reveal>
         {appStoreUrl && <a class="inv__btn" href={appStoreUrl}>get cini on the App Store</a>}
-        {playStoreUrl
-          ? <a class="inv__btn" href={playStoreUrl}>get cini on Google Play</a>
-          : <a class="inv__btn inv__btn--ghost" href="/#waitlist">Android? join the waitlist</a>}
+        {playStoreUrl && <a class="inv__btn" href={playStoreUrl}>get cini on Google Play</a>}
       </div>
     </div>
   </section>
@@ -37,7 +35,7 @@ const { appStoreUrl, appStoreId, playStoreUrl } = site.invite;
 
 <script is:inline define:vars={{ appStoreUrl, playStoreUrl }}>
   // Send phones to their store. Desktop and unknown devices stay on the page. An Android phone with no Play listing yet
-  // stays too, and sees the waitlist button.
+  // stays too, with no Android button.
   var ua = navigator.userAgent || "";
   var ref = new URLSearchParams(location.search).get("ref") || "";
   var safeRef = /^[A-Za-z0-9_-]{1,128}$/.test(ref) ? ref : "";

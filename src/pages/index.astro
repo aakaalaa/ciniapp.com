@@ -94,7 +94,6 @@ const appSchema = {
         </p>
         <div class="hero__form" data-reveal>
           <AppStoreBadge placement="home-hero" height={56} />
-          <a class="hero__android" href="#waitlist" data-cursor="link">on android? join the waitlist</a>
         </div>
       </div>
 
@@ -178,8 +177,8 @@ const appSchema = {
     </div>
   </section>
 
-  <!-- ============ GET THE APP (and the Android waitlist) ============ -->
-  <CtaCard source="home-cta" id="waitlist" />
+  <!-- ============ GET THE APP ============ -->
+  <CtaCard source="home-cta" />
 </Base>
 
 <script>
@@ -258,16 +257,6 @@ const appSchema = {
     gap: 14px;
     width: 100%;
     margin-top: 8px;
-  }
-
-  .hero__android {
-    font-size: 14px;
-    color: var(--text-3);
-    transition: color 0.2s ease;
-  }
-
-  .hero__android:hover {
-    color: var(--text);
   }
 
   .hero__stage {

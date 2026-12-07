@@ -118,7 +118,7 @@ Cini and its service providers store and process information in the United State
 
 ## Our website
 
-ciniapp.com uses Google Analytics to count visits and see which pages people read. It sets cookies for this, we turn off Google's advertising features, and it doesn't run on invite or sign-up links. We don't use ads. If you join the waitlist or sign up for the beta, what you send is stored in a Google Sheet we control. The site is hosted by GitHub, which may keep server logs such as IP addresses for security.
+ciniapp.com uses Google Analytics to count visits and see which pages people read. It sets cookies for this, we turn off Google's advertising features, and it doesn't run on invite or sign-up links. We don't use ads. If you sign up for the beta, what you send is stored in a Google Sheet we control. The site is hosted by GitHub, which may keep server logs such as IP addresses for security.
 
 ## Changes to this policy
 

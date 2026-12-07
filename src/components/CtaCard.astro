@@ -1,5 +1,4 @@
 ---
-import WaitlistForm from "./WaitlistForm.astro";
 import AppStoreBadge from "./AppStoreBadge.astro";
 
 interface Props {
@@ -23,10 +22,6 @@ const {
       <h2 class="h2">{title}</h2>
       {lede && <p class="lede">{lede}</p>}
       <AppStoreBadge placement={source} height={54} />
-      <div class="cta__android">
-        <p>on android? leave your email and we'll tell you when it's ready.</p>
-        <WaitlistForm source={`android-${source}`} />
-      </div>
     </div>
   </div>
 </section>

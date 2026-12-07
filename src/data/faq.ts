@@ -12,7 +12,7 @@ export const faqGroups = [
       },
       {
         q: "where can I download cini?",
-        a: `<p>cini is on the <a href="${storeLink("faq")}">App Store</a> for iPhone. android isn't available yet. <a href="/#waitlist">join the android waitlist</a> and we'll email you when it is.</p>`,
+        a: `<p>cini is on the <a href="${storeLink("faq")}">App Store</a> for iPhone. android isn't available yet.</p>`,
       },
       {
         q: "is cini free?",
