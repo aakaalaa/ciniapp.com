@@ -1,0 +1,350 @@
+---
+// Press kit: what Cini is in words journalists can copy, the facts, and downloadable logo, buddy and screenshots.
+// Files live in public/press/. Only things already public on this site go here: no catalog data (moods, lists, order).
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { site, storeLink } from "../site";
+import sMood from "../assets/screens/mood.png";
+import sDiscover from "../assets/screens/discover.png";
+import sTitle from "../assets/screens/title.png";
+import sWatch from "../assets/screens/watch.png";
+
+const shots = [
+  { src: sMood, name: "mood", alt: "Choosing a mood in Cini" },
+  { src: sDiscover, name: "discover", alt: "The Discover screen in Cini" },
+  { src: sTitle, name: "title", alt: "A title page in Cini" },
+  { src: sWatch, name: "watch", alt: "Playing a pick on your TV from Cini" },
+];
+
+const descriptions = [
+  {
+    label: "one line",
+    text: "Cini is an iPhone app that picks a movie or show for how you feel tonight.",
+  },
+  {
+    label: "short",
+    text: "Cini is a movie and TV recommendation app for iPhone. Tell it how you feel, or describe what you want in your own words, and it picks one great movie or show for you, shows where it streams, and lets you play it on your TV.",
+  },
+  {
+    label: "long",
+    text: "Choosing what to watch can take longer than watching it. Cini, a movie and TV recommendation app for iPhone, starts from how you feel tonight instead of a list of what is popular. Pick a mood, or type what you are in the mood for, and Cini picks titles around your taste. It shows which of your streaming services has each one, so you know before you press play, and you can send it to your TV from the app. You can import what you have already watched from services such as Netflix, IMDb and Letterboxd, keep a watchlist, and rate what you see so the picks get better over time.",
+  },
+];
+
+const facts = [
+  ["App", "Cini: What to Watch"],
+  ["What it is", "Movie and TV recommendations by mood"],
+  ["Platform", "iPhone, iOS 16 or later, on the App Store"],
+  ["Released", "December 2026"],
+  ["Price", `Free to download. ${site.pro.trialDays}-day free trial, then ${site.pro.monthly} a month or ${site.pro.yearly} a year`],
+  ["Founder", "Abimbọla Akala, founder and CEO"],
+  ["Website", "ciniapp.com"],
+];
+
+const colors = [
+  { name: "cini purple", hex: "#8282FF" },
+  { name: "background", hex: "#121212" },
+  { name: "text", hex: "#F0F0F0" },
+];
+
+const socials = [
+  ["Instagram", site.social.instagram],
+  ["TikTok", site.social.tiktok],
+  ["YouTube", site.social.youtube],
+  ["LinkedIn", site.social.linkedin],
+].filter(([, url]) => url);
+---
+
+<Base
+  title="Press Kit: Cini Logo, Screenshots and Facts"
+  description="Everything you need to write about Cini, the movie and TV recommendation app for iPhone: descriptions, facts, logo, screenshots and contact."
+>
+  <PageHero title={`press <span class="accent">kit.</span>`} lede="Everything you need to write about cini." compact />
+
+  <section class="pk">
+    <div class="wrap pk__wrap">
+      <div class="pk__row">
+        <a class="pk__btn" href="/press/cini-press-kit.zip" download>download everything (zip)</a>
+        <a class="pk__link" href={storeLink("press")}>cini on the App Store</a>
+      </div>
+
+      <section class="pk__sec">
+        <h2>about cini</h2>
+        <div class="pk__desc">
+          {
+            descriptions.map((d) => (
+              <div class="pk__card">
+                <p class="pk__label">{d.label}</p>
+                <p class="pk__text">{d.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="pk__sec">
+        <h2>facts</h2>
+        <dl class="pk__facts">
+          {
+            facts.map(([k, v]) => (
+              <div class="pk__fact">
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="pk__sec">
+        <h2>logo and buddy</h2>
+        <div class="pk__assets">
+          <a class="pk__asset" href="/press/cini-logo.png" download>
+            <span class="pk__thumb"><img src="/press/cini-logo.png" alt="Cini logo" width="120" height="120" loading="lazy" /></span>
+            <span>logo (png)</span>
+          </a>
+          <a class="pk__asset" href="/press/cini-buddy.png" download>
+            <span class="pk__thumb"><img src="/press/cini-buddy.png" alt="Cini buddy waving" width="120" height="120" loading="lazy" /></span>
+            <span>buddy (png)</span>
+          </a>
+        </div>
+        <p class="pk__note">Please use the logo as it is: no recolouring or stretching.</p>
+      </section>
+
+      <section class="pk__sec">
+        <h2>screenshots</h2>
+        <div class="pk__shots">
+          {
+            shots.map((s) => (
+              <a class="pk__shot" href={`/press/screens/cini-${s.name}.jpg`} download>
+                <Image src={s.src} alt={s.alt} width={240} loading="lazy" />
+                <span>{s.name} (jpg)</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="pk__sec">
+        <h2>colours and type</h2>
+        <ul class="pk__colors">
+          {
+            colors.map((c) => (
+              <li>
+                <span class="pk__swatch" style={`background:${c.hex}`}></span>
+                <span>{c.name}<br /><code>{c.hex}</code></span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="pk__note">Headlines are set in Comfortaa. Purple is used sparingly, as an accent on dark.</p>
+      </section>
+
+      <section class="pk__sec">
+        <h2>contact</h2>
+        <p class="pk__text">
+          Press and media questions: <a href={site.messageUrl}>message us</a>. We read everything.
+        </p>
+        <ul class="pk__social">
+          {socials.map(([label, url]) => <li><a href={url} target="_blank" rel="noopener">{label}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pk {
+    padding: 0 0 120px;
+  }
+
+  .pk__wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .pk__wrap > * {
+    max-width: 860px;
+  }
+
+  .pk__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .pk__btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--primary-ink);
+    font-weight: 700;
+  }
+
+  .pk__link {
+    color: var(--text-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pk__sec h2 {
+    margin-bottom: 18px;
+    font-size: clamp(22px, 2.4vw, 30px);
+    color: var(--text-2);
+  }
+
+  .pk__desc {
+    display: grid;
+    gap: 14px;
+  }
+
+  .pk__card {
+    padding: 22px 26px;
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+  }
+
+  .pk__label {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--text-3);
+  }
+
+  .pk__text {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .pk__text a,
+  .pk__social a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pk__facts {
+    display: grid;
+    margin: 0;
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+
+  .pk__fact {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 26px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pk__fact:last-child {
+    border-bottom: 0;
+  }
+
+  .pk__fact dt {
+    color: var(--text-3);
+  }
+
+  .pk__fact dd {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .pk__assets,
+  .pk__shots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .pk__asset,
+  .pk__shot {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    color: var(--text-2);
+    font-size: 14px;
+  }
+
+  .pk__thumb {
+    display: grid;
+    place-items: center;
+    width: 160px;
+    height: 160px;
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+  }
+
+  .pk__thumb img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+  }
+
+  .pk__shot :global(img) {
+    width: 150px;
+    height: auto;
+    border-radius: 22px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .pk__note {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  .pk__colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pk__colors li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .pk__swatch {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .pk__colors code {
+    color: var(--text-2);
+  }
+
+  .pk__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 600px) {
+    .pk__fact {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+</style>
