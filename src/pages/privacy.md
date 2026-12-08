@@ -2,7 +2,7 @@
 layout: ../layouts/Legal.astro
 title: Privacy Policy
 description: What Cini collects, why, who we share it with, and the choices you have.
-updated: December 6, 2026
+updated: December 8, 2026
 summary: "<strong>The short version:</strong> Cini uses what you tell it and what you do in the app to recommend things to watch. We don't sell your data, we don't show ads, and we don't track you across other apps or websites. You can get a copy of your data or delete it at any time."
 ---
 
@@ -12,7 +12,8 @@ summary: "<strong>The short version:</strong> Cini uses what you tell it and wha
   preferred_genres, preferred_cultural_flair, kini_points, credits, signal_count,
   user_preference_vector, streaming_routes, created_time, last_active_time),
   title_lists, recommendation_signals, activity; Firebase Auth/Firestore/Functions/Messaging;
-  Typesense search; TMDB images. No analytics, ads or tracking SDKs.
+  Typesense search; TMDB images. Firebase Analytics (usage events, every event carries the account uid); no ads or cross-app tracking SDKs.
+  2026-12-08: analytics disclosed (the earlier text said no analytics, which was wrong). Keep App Store privacy answers in step: Usage Data (product interaction), Identifiers (user ID, device ID), all linked to the user, for analytics.
   2026-11-09: support inbox (support_requests in Firestore, sorted by Gemini, tracked in the "Cini Support" Google Sheet).
 -->
 
@@ -44,12 +45,13 @@ If you have a question about this policy or your data, [message us](/contact#mes
 - **Plan details:** which plan you're on, when it renews or ends, and whether it came from a subscription or an access code.
 - **Account dates:** when you joined and when you last used the app.
 - **Device token:** if you allow notifications, a token that lets us send them to your phone.
+- **Usage events:** which screens you open and what you tap, tied to your account, along with your app version, device model, iOS version and the country and city your connection suggests. We collect them with Google's Firebase Analytics to find problems and see what's working.
 
 Like any app that connects to the internet, the services we use receive basic technical information, such as your IP address, device type and iOS version, so they can deliver the app to you.
 
 ### What we don't collect
 
-We don't collect your contacts, photos, precise location, health data or payment card details. We don't use advertising or analytics tools, and we don't track you across other companies' apps or websites.
+We don't collect your contacts, photos, precise location, health data or payment card details. We don't use advertising tools, and we don't track you across other companies' apps or websites.
 
 ## How we use your information
 
@@ -59,7 +61,7 @@ We don't collect your contacts, photos, precise location, health data or payment
 - To send notifications, if you turn them on
 - To answer your questions and fix problems
 - To prevent abuse and keep Cini safe
-- To understand, in totals that don't identify you, how Cini is used so we can make it better
+- To understand how Cini is used, so we can fix problems and make it better
 - To follow the law
 
 We don't use your information to show you ads, and we don't sell it.
@@ -69,7 +71,7 @@ We don't use your information to show you ads, and we don't sell it.
 We share your information only as described here.
 
 - **Service providers who run Cini for us.** They may use your information only to provide their service to us.
-  - **Google Firebase and Google Cloud** host your account, store your data, run our backend and recommendation service, send sign-up text codes and deliver notifications.
+  - **Google Firebase and Google Cloud** host your account, store your data, run our backend and recommendation service, send sign-up text codes, deliver notifications and measure how the app is used (Firebase Analytics).
   - **Typesense** powers search. It receives what you type into search.
   - **Google's Gemini AI** reads support messages to sort them by topic and urgency and to draft a reply, so the most urgent ones get answered first. A person reads and answers every message. We keep and track support messages in **Google Workspace** (Sheets and Gmail).
 - **Stripe**, which takes subscription payments. When you subscribe, Stripe collects your card details and billing information on its own page. We never see or store your card number. Stripe gives us your plan status and your email address so we can give you access. Stripe's privacy policy applies to the payment.
