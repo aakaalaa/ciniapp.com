@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-08",
   "source": "TMDB weekly trending, Rotten Tomatoes 70%+ via MDBList",
   "titles": [
+    {
+      "id": 1400940,
+      "type": "movie",
+      "title": "Clayface",
+      "year": 2026,
+      "rt": 77,
+      "poster": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg"
+    },
     {
       "id": 969681,
       "type": "movie",
@@ -11,35 +19,27 @@
       "poster": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
     },
     {
-      "id": 1255833,
+      "id": 1368337,
       "type": "movie",
-      "title": "Whalefall",
+      "title": "The Odyssey",
       "year": 2026,
-      "rt": 75,
-      "poster": "/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg"
+      "rt": 94,
+      "poster": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
     },
     {
-      "id": 1765072,
-      "type": "movie",
-      "title": "You Can See Everything",
-      "year": 2026,
-      "rt": 97,
-      "poster": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg"
-    },
-    {
-      "id": 84773,
+      "id": 288672,
       "type": "tv",
-      "title": "The Lord of the Rings: The Rings of Power",
-      "year": 2022,
-      "rt": 85,
-      "poster": "/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg"
+      "title": "Pride and Prejudice",
+      "year": 2026,
+      "rt": 71,
+      "poster": "/hWBRvMSkuSlcTwmL06EfOYcI6d8.jpg"
     },
     {
       "id": 291507,
       "type": "tv",
       "title": "The Body",
       "year": 2026,
-      "rt": 84,
+      "rt": 87,
       "poster": "/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg"
     }
   ]
