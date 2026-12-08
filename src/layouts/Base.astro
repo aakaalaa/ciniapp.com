@@ -24,7 +24,8 @@ const { title, description = site.description, image = "/og/default.png", schema
 const appleAppId = appleAppIdProp ?? (noindex ? "" : site.store.appStoreId);
 const bannerContent = `app-id=${appleAppId}` + (site.store.providerToken ? `, affiliate-data=pt=${site.store.providerToken}&ct=smart-banner` : "");
 // The home page title is written for search: what people type, then the brand.
-const fullTitle = title ? `${title} | Cini` : "What to Watch Tonight? Movie & TV Picks by Mood | Cini";
+// The brand is added after the title only when the title does not already say Cini ("Get Cini", not "Get Cini | Cini").
+const fullTitle = title ? (/cini/i.test(title) ? title : `${title} | Cini`) : "What to Watch Tonight? Movie & TV Picks by Mood | Cini";
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
 
