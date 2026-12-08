@@ -1,0 +1,39 @@
+---
+// ciniapp.com/get is the short link to give out: it forwards to the App Store page with the campaign token, so
+// App Store Connect (Analytics > Sources > Campaigns) counts the downloads. /get?c=instagram counts them under
+// "instagram" instead of the default "short-link": letters, numbers, - and _ only, up to 40 characters.
+import { site, storeLink } from "../site";
+
+const fallback = storeLink("short-link");
+const { appStoreUrl, providerToken } = site.store;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cini</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://ciniapp.com/" />
+    <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
+    <style>
+      html {
+        background: #0c0c0e;
+        color-scheme: dark;
+      }
+    </style>
+    <script is:inline define:vars={{ appStoreUrl, providerToken, fallback }}>
+      var c = new URLSearchParams(location.search).get("c") || "short-link";
+      if (!/^[A-Za-z0-9_-]{1,40}$/.test(c)) c = "short-link";
+      var q = new URLSearchParams();
+      if (providerToken) q.set("pt", providerToken);
+      q.set("ct", c);
+      q.set("mt", "8");
+      location.replace(appStoreUrl + "?" + q.toString());
+    </script>
+  </head>
+  <body>
+    <a href={fallback} style="color:#8282ff;font-family:sans-serif">cini on the App Store</a>
+  </body>
+</html>
