@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "source": "TMDB weekly trending, Rotten Tomatoes 70%+ via MDBList",
   "titles": [
+    {
+      "id": 1170608,
+      "type": "movie",
+      "title": "Dune: Part Three",
+      "year": 2026,
+      "rt": 78,
+      "poster": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg"
+    },
     {
       "id": 1400940,
       "type": "movie",
@@ -11,36 +19,28 @@
       "poster": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg"
     },
     {
-      "id": 969681,
+      "id": 791523,
       "type": "movie",
-      "title": "Spider-Man: Brand New Day",
+      "title": "Wildwood",
       "year": 2026,
+      "rt": 97,
+      "poster": "/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg"
+    },
+    {
+      "id": 259909,
+      "type": "tv",
+      "title": "Dexter: Resurrection",
+      "year": 2025,
       "rt": 90,
-      "poster": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
+      "poster": "/o2Oyi3boT100bY5kCP4MBiTeetO.jpg"
     },
     {
-      "id": 1368337,
-      "type": "movie",
-      "title": "The Odyssey",
-      "year": 2026,
-      "rt": 94,
-      "poster": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
-    },
-    {
-      "id": 288672,
+      "id": 107113,
       "type": "tv",
-      "title": "Pride and Prejudice",
-      "year": 2026,
-      "rt": 71,
-      "poster": "/hWBRvMSkuSlcTwmL06EfOYcI6d8.jpg"
-    },
-    {
-      "id": 291507,
-      "type": "tv",
-      "title": "The Body",
-      "year": 2026,
-      "rt": 87,
-      "poster": "/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg"
+      "title": "Only Murders in the Building",
+      "year": 2021,
+      "rt": 91,
+      "poster": "/tvdmO28R440JQVdThrNPrOl5vBm.jpg"
     }
   ]
 }
