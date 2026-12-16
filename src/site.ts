@@ -6,7 +6,7 @@ export const site = {
   url: "https://ciniapp.com",
   tagline: "What to watch. Found.",
   description:
-    "Cini is a movie and TV recommendation app. Pick your mood and get one great pick in seconds, then send it to your TV.",
+    "Can't decide what to watch? Pick your mood and Cini gives you one great pick in seconds, then sends it to your TV.",
 
   email: "hello@ciniapp.com", // shown only where the law asks for an email address (Privacy Policy, Terms)
   // Every other "contact us" on the site points here: the Message us form at the bottom of the Contact page.

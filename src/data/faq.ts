@@ -11,6 +11,10 @@ export const faqGroups = [
         a: "<p>cini is an iPhone app that recommends movies and tv shows based on your mood and your taste. pick up to two moods, choose a movie or a show, and cini gives you one great pick at a time.</p>",
       },
       {
+        q: "why does picking something to watch take so long?",
+        a: "<p>too many choices. it's called decision paralysis: the more there is to pick from, the harder it is to pick. cini narrows it to one pick at a time, based on your mood and your taste.</p>",
+      },
+      {
         q: "where can I download cini?",
         a: `<p>cini is on the <a href="${storeLink("faq")}">App Store</a> for iPhone. android isn't available yet.</p>`,
       },
