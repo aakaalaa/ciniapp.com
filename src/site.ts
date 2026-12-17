@@ -10,7 +10,7 @@ export const site = {
 
   email: "hello@ciniapp.com", // shown only where the law asks for an email address (Privacy Policy, Terms)
   // Every other "contact us" on the site points here: the Message us form at the bottom of the Contact page.
-  messageUrl: "/contact#message",
+  messageUrl: "/contact/#message",
   investorEmail: "abimbola@ciniapp.com",
 
   // Leave a link empty ("") to hide that icon. Never ship a dead link.
@@ -81,14 +81,14 @@ export function storeLink(placement: string): string {
 }
 
 export const nav = [
-  { href: "/about", label: "about" },
-  { href: "/how-it-works", label: "how it works" },
-  { href: "/contact", label: "contact" },
+  { href: "/about/", label: "about" },
+  { href: "/how-it-works/", label: "how it works" },
+  { href: "/contact/", label: "contact" },
 ];
 
 export const legalNav = [
-  { href: "/privacy", label: "privacy" },
-  { href: "/terms", label: "terms" },
-  { href: "/delete-account", label: "delete account" },
-  { href: "/contact", label: "contact" },
+  { href: "/privacy/", label: "privacy" },
+  { href: "/terms/", label: "terms" },
+  { href: "/delete-account/", label: "delete account" },
+  { href: "/contact/", label: "contact" },
 ];

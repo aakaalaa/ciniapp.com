@@ -45,7 +45,7 @@ export const faqGroups = [
       },
       {
         q: "how do I delete my account?",
-        a: `<p>see <a href="/delete-account">delete your account</a>. it explains how, and exactly what gets deleted.</p>`,
+        a: `<p>see <a href="/delete-account/">delete your account</a>. it explains how, and exactly what gets deleted.</p>`,
       },
     ],
   },
@@ -66,7 +66,7 @@ export const faqGroups = [
       },
       {
         q: "cini says a title is on a service, but it isn't. why?",
-        a: `<p>streaming catalogs change often and differ by country, so availability can be out of date. tell us with the <a href="/contact#message">message form</a> below and we'll look into it.</p>`,
+        a: `<p>streaming catalogs change often and differ by country, so availability can be out of date. tell us with the <a href="/contact/#message">message form</a> below and we'll look into it.</p>`,
       },
       {
         q: "where does cini's movie information come from?",
@@ -88,15 +88,15 @@ export const faqGroups = [
     items: [
       {
         q: "do you sell my data?",
-        a: `<p>no. we don't sell your personal information, we don't show ads, and we don't track you across other apps or websites. read our <a href="/privacy">privacy policy</a> for the details.</p>`,
+        a: `<p>no. we don't sell your personal information, we don't show ads, and we don't track you across other apps or websites. read our <a href="/privacy/">privacy policy</a> for the details.</p>`,
       },
       {
         q: "can I get a copy of my data?",
-        a: `<p>yes. <a href="/contact#message">send us a message</a> using the email address on your account and we'll send it to you.</p>`,
+        a: `<p>yes. <a href="/contact/#message">send us a message</a> using the email address on your account and we'll send it to you.</p>`,
       },
       {
         q: "can I correct my data?",
-        a: `<p>Yes. <a href="/contact#message">Send us a message</a> and tell us what to change.</p>`,
+        a: `<p>Yes. <a href="/contact/#message">Send us a message</a> and tell us what to change.</p>`,
       },
     ],
   },
@@ -105,11 +105,11 @@ export const faqGroups = [
     items: [
       {
         q: "I'm press or a partner. how do I reach you?",
-        a: `<p><a href="/contact#message">Send us a message</a> and say what you have in mind.</p>`,
+        a: `<p><a href="/contact/#message">Send us a message</a> and say what you have in mind.</p>`,
       },
       {
         q: "I'm an investor. how do I reach you?",
-        a: `<p><a href="/contact#message">Send us a message</a> and say you're an investor.</p>`,
+        a: `<p><a href="/contact/#message">Send us a message</a> and say you're an investor.</p>`,
       },
     ],
   },

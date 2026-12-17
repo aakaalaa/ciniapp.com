@@ -7,7 +7,7 @@ summary: "<strong>The short version:</strong> be 13 or older, keep your account 
 
 ## About these terms
 
-These terms are an agreement between you and Abimbola Akala, doing business as Cini ("Cini", "we", "us"). They cover the Cini app and ciniapp.com (together, "Cini"). By creating an account or using Cini, you agree to these terms and to our [Privacy Policy](/privacy). If you don't agree, please don't use Cini.
+These terms are an agreement between you and Abimbola Akala, doing business as Cini ("Cini", "we", "us"). They cover the Cini app and ciniapp.com (together, "Cini"). By creating an account or using Cini, you agree to these terms and to our [Privacy Policy](/privacy/). If you don't agree, please don't use Cini.
 
 ## Who can use Cini
 
@@ -18,7 +18,7 @@ You must be at least 13 years old. If you're under 18, or under the age of major
 - Sign in with your own Apple or Google account, and give us accurate information, including your date of birth.
 - Keep your account to yourself. You're responsible for what happens in it.
 - Pick a username that isn't offensive, misleading or someone else's name or trademark. We may change or remove a username that breaks this rule.
-- [Message us](/contact#message) if you think someone else has used your account.
+- [Message us](/contact/#message) if you think someone else has used your account.
 
 ## Using Cini
 
@@ -61,7 +61,7 @@ Cini is a subscription. The price, what's included and how often you're billed a
 
 ## Your content
 
-Your ratings, watchlist, username and other things you add stay yours. You give us permission to store, use and display them so we can run Cini for you, for example to show your watchlist and to improve your recommendations. This permission ends when you delete your account, except for copies we're allowed to keep under our [Privacy Policy](/privacy).
+Your ratings, watchlist, username and other things you add stay yours. You give us permission to store, use and display them so we can run Cini for you, for example to show your watchlist and to improve your recommendations. This permission ends when you delete your account, except for copies we're allowed to keep under our [Privacy Policy](/privacy/).
 
 If you send us feedback or ideas, we may use them without owing you anything.
 
@@ -75,7 +75,7 @@ If you got Cini from the App Store, these terms are between you and us, not Appl
 
 ## Ending your account
 
-You can delete your account at any time. See [Delete your account](/delete-account). We may suspend or close an account that breaks these terms or puts Cini or other people at risk. If we do, we'll tell you why unless the law or safety stops us. Sections that by their nature should continue, such as Cini Points having no cash value, disclaimers and limits on liability, survive after your account ends.
+You can delete your account at any time. See [Delete your account](/delete-account/). We may suspend or close an account that breaks these terms or puts Cini or other people at risk. If we do, we'll tell you why unless the law or safety stops us. Sections that by their nature should continue, such as Cini Points having no cash value, disclaimers and limits on liability, survive after your account ends.
 
 ## Disclaimers
 
@@ -89,7 +89,7 @@ Some places don't allow these limits, so they may not all apply to you. Nothing 
 
 ## Disputes
 
-These terms are governed by the laws of the State of California, USA, without regard to conflict of law rules. Before filing a claim, please [message us](/contact#message) or email [hello@ciniapp.com](mailto:hello@ciniapp.com) so we can try to sort it out. Any claim will be brought in the state or federal courts in California, unless the law where you live gives you the right to bring it locally.
+These terms are governed by the laws of the State of California, USA, without regard to conflict of law rules. Before filing a claim, please [message us](/contact/#message) or email [hello@ciniapp.com](mailto:hello@ciniapp.com) so we can try to sort it out. Any claim will be brought in the state or federal courts in California, unless the law where you live gives you the right to bring it locally.
 
 ## Changes to these terms
 
@@ -97,4 +97,4 @@ We may update these terms as Cini changes. We'll update the date at the top, and
 
 ## Contact us
 
-Questions about these terms? [Message us](/contact#message) or email [hello@ciniapp.com](mailto:hello@ciniapp.com).
+Questions about these terms? [Message us](/contact/#message) or email [hello@ciniapp.com](mailto:hello@ciniapp.com).
