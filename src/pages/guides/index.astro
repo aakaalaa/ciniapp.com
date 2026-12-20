@@ -1,0 +1,70 @@
+---
+// All guides in one place.
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaCard from "../../components/CtaCard.astro";
+import { guides } from "../../data/guides";
+---
+
+<Base
+  title="Guides: How to Pick What to Watch"
+  description="Short, practical guides for picking a movie or show without the endless scrolling."
+>
+  <PageHero title={`guides to <span class="accent">picking.</span>`} lede="short, practical, no scrolling." compact />
+
+  <section class="gl">
+    <div class="wrap">
+      <ul class="gl__list">
+        {
+          guides.map((g) => (
+            <li>
+              <a href={`/guides/${g.slug}/`} data-cursor="link">
+                <span class="gl__t">{g.short}</span>
+                <span class="gl__b">{g.blurb}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaCard source="guides" />
+</Base>
+
+<style>
+  .gl {
+    padding: 0 0 60px;
+  }
+
+  .gl__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    max-width: 760px;
+  }
+
+  .gl__list a {
+    display: grid;
+    gap: 6px;
+    padding: 24px 28px;
+    border-radius: var(--radius-m);
+    background: rgba(255, 255, 255, 0.05);
+    transition: background 0.2s ease;
+  }
+
+  .gl__list a:hover {
+    background: rgba(130, 130, 255, 0.14);
+  }
+
+  .gl__t {
+    font-size: clamp(20px, 2.2vw, 26px);
+    color: var(--text);
+  }
+
+  .gl__b {
+    color: var(--text-2);
+  }
+</style>

@@ -12,7 +12,7 @@ export const faqGroups = [
       },
       {
         q: "why does picking something to watch take so long?",
-        a: "<p>too many choices. it's called decision paralysis: the more there is to pick from, the harder it is to pick. cini narrows it to one pick at a time, based on your mood and your taste.</p>",
+        a: "<p>too many choices. it's called decision paralysis: the more there is to pick from, the harder it is to pick. cini narrows it to one pick at a time, based on your mood and your taste. <a href=\"/guides/decision-paralysis/\">read more</a>.</p>",
       },
       {
         q: "where can I download cini?",

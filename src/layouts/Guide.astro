@@ -1,0 +1,142 @@
+---
+// Layout for the Markdown guides in src/pages/guides. Advice pages that answer what people search before they know Cini.
+import Base from "./Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaCard from "../components/CtaCard.astro";
+import { site } from "../site";
+import { guides } from "../data/guides";
+
+interface Props {
+  frontmatter: {
+    title: string;
+    heading: string;
+    lede: string;
+    description: string;
+    slug: string;
+    published: string;
+    updated?: string;
+  };
+}
+const { frontmatter: f } = Astro.props;
+const url = `${site.url}/guides/${f.slug}/`;
+const more = guides.filter((g) => g.slug !== f.slug);
+const article = {
+  "@type": "Article",
+  headline: f.title,
+  description: f.description,
+  datePublished: f.published,
+  dateModified: f.updated ?? f.published,
+  mainEntityOfPage: url,
+  author: { "@id": `${site.url}/#org` },
+  publisher: { "@id": `${site.url}/#org` },
+};
+---
+
+<Base title={f.title} description={f.description} schema={[article]}>
+  <PageHero title={f.heading} lede={f.lede} compact />
+
+  <section class="gd">
+    <div class="wrap">
+      <article class="prose">
+        <slot />
+      </article>
+
+      <nav class="gd__more" aria-label="More guides">
+        <p>more guides</p>
+        <ul>
+          {
+            more.map((g) => (
+              <li>
+                <a href={`/guides/${g.slug}/`} data-cursor="link">
+                  {g.short}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <CtaCard source={`guide-${f.slug}`} />
+</Base>
+
+<style>
+  .gd {
+    padding: 0 0 60px;
+  }
+
+  .prose {
+    max-width: 68ch;
+    color: var(--text-2);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .prose :global(h2) {
+    margin: 52px 0 14px;
+    font-size: clamp(24px, 2.4vw, 32px);
+    color: var(--text);
+  }
+
+  .prose :global(p),
+  .prose :global(ul) {
+    margin: 0 0 16px;
+  }
+
+  .prose :global(ul) {
+    padding-left: 22px;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 8px;
+  }
+
+  .prose :global(li::marker) {
+    color: var(--primary);
+  }
+
+  .prose :global(strong) {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .prose :global(a) {
+    color: var(--primary-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .gd__more {
+    margin-top: 64px;
+  }
+
+  .gd__more p {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-3);
+  }
+
+  .gd__more ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .gd__more a {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    transition: background 0.2s ease;
+  }
+
+  .gd__more a:hover {
+    background: rgba(130, 130, 255, 0.18);
+  }
+</style>
