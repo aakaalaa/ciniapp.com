@@ -85,16 +85,15 @@ const appSchema = {
   <section class="hero" data-hero>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow" data-reveal>now on the App Store</p>
+        <div class="hero__form" data-reveal>
+          <AppStoreBadge placement="home-hero" height={56} />
+        </div>
         <h1 class="display" data-split>
           what to watch.<br /><span class="accent">found.</span>
         </h1>
         <p class="lede" data-reveal>
           Too many choices, nothing to watch. Tell cini how you feel and get one great pick, then play it on your TV.
         </p>
-        <div class="hero__form" data-reveal>
-          <AppStoreBadge placement="home-hero" height={56} />
-        </div>
       </div>
 
       <div class="hero__stage" data-stage>
@@ -257,7 +256,6 @@ const appSchema = {
     justify-items: start;
     gap: 14px;
     width: 100%;
-    margin-top: 8px;
   }
 
   .hero__stage {
