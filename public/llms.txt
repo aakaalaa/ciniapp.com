@@ -1,0 +1,24 @@
+# cini
+
+> cini is an iPhone app that ends decision paralysis when choosing what to watch. You tell it your mood, and it gives you one movie or show at a time, matched to your taste. It shows which of your streaming services has it, and you can send it to your Apple TV.
+
+cini is free to download on the App Store. It is made by Abimbola Akala, a solo founder.
+
+## Key facts
+
+- Platform: iPhone (iOS), App Store
+- What it does: picks one movie or show from your mood (up to two moods), learns your taste, shows where it is streaming, sends it to your Apple TV
+- Problem it solves: decision paralysis when choosing what to watch
+- Download: https://ciniapp.com/get/
+- Contact: https://ciniapp.com/contact/
+
+## Pages
+
+- [Home](https://ciniapp.com/): what cini is and where to download it
+- [How it works](https://ciniapp.com/how-it-works/): mood in, one pick out
+- [About](https://ciniapp.com/about/): the founder and why cini exists
+- [FAQ](https://ciniapp.com/faq/): common questions
+- [Press kit](https://ciniapp.com/press/): facts, screenshots and logos for writers
+- [Guides](https://ciniapp.com/guides/): articles on choosing what to watch and decision paralysis
+- [Privacy policy](https://ciniapp.com/privacy/)
+- [Terms](https://ciniapp.com/terms/)
