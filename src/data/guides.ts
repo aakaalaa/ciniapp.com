@@ -18,4 +18,16 @@ export const guides = [
     short: "what to watch with a partner",
     blurb: "a simple way for two people to agree.",
   },
+  {
+    slug: "what-to-watch-tonight",
+    title: "What to Watch Tonight: A Two-Minute Routine",
+    short: "what to watch tonight",
+    blurb: "decide in two minutes, then press play.",
+  },
+  {
+    slug: "what-to-watch-when-youre-tired",
+    title: "What to Watch When You're Tired: Easy Ways to Choose",
+    short: "what to watch when you're tired",
+    blurb: "low energy needs low effort.",
+  },
 ];
