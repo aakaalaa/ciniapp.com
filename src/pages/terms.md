@@ -1,6 +1,6 @@
 ---
 layout: ../layouts/Legal.astro
-title: Cini Terms of Use: Accounts, Subscriptions and Rights
+title: "Cini Terms of Use: Accounts, Subscriptions and Rights"
 description: The rules for using Cini, including accounts, Cini Points, subscriptions and your rights. Read these before you use the app.
 summary: "<strong>The short version:</strong> be 13 or older, keep your account to yourself, and use Cini for personal fun. Cini Points have no cash value. Recommendations are suggestions, and streaming services are run by other companies. Subscriptions are paid by card through Stripe, start with a 7-day free trial, and you can cancel any time."
 ---

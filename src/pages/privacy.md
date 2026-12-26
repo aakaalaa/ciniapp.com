@@ -1,6 +1,6 @@
 ---
 layout: ../layouts/Legal.astro
-title: Cini Privacy Policy: What We Collect and Why
+title: "Cini Privacy Policy: What We Collect and Why"
 description: What Cini collects, why it collects it, who it shares it with, and the choices you have over your data, your account, your phone number and your analytics.
 updated: December 8, 2026
 summary: "<strong>The short version:</strong> Cini uses what you tell it and what you do in the app to recommend things to watch. We don't sell your data, we don't show ads, and we don't track you across other apps or websites. You can get a copy of your data or delete it at any time."
